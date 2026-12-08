@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Service Centre – Car Workshop Cheras | Demo by Midzone Lifestyle</title>
+<meta name="description" content="Contoh website bengkel kereta: servis, tukar minyak hitam, brek, aircond, tayar. Tempah slot melalui WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1115">
+<meta property="og:title" content="Contoh Website Bengkel Kereta – Midzone Lifestyle">
+<meta property="og:description" content="Website seperti ini untuk bengkel anda. Siap dalam 5 hari.">
+<meta property="og:image" content="https://midzone.lifestyle/assets/icon-512.png">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1115; --bg2:#171a21; --card:#1d2129; --line:#2a2f3a;
+  --text:#eef0f4; --muted:#9aa3b2; --accent:#ff6a1a; --accent2:#ffb020; --wa:#25d366;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.3px;line-height:1.05;text-transform:uppercase}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:12px}
+.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.lead{color:var(--muted);max-width:620px}
+section{padding:84px 0}
+
+/* demo bar */
+.demobar{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;font-size:13.5px;text-align:center;padding:9px 14px}
+.demobar a{font-weight:700;text-decoration:underline;white-space:nowrap}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(15,17,21,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-weight:800;font-size:24px;text-transform:uppercase}
+.logo .mark{width:38px;height:38px;border-radius:10px;background:var(--accent);display:grid;place-items:center}
+.logo small{display:block;font-family:Inter;font-weight:500;font-size:10.5px;letter-spacing:1.5px;color:var(--muted);margin-top:-3px}
+.navlinks{display:flex;gap:26px;font-size:14.5px;color:var(--muted)}
+.navlinks a:hover{color:var(--text)}
+.navright{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:600 12.5px Inter;padding:7px 11px;cursor:pointer}
+.lang button.on{background:var(--accent);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;padding:14px 22px;border-radius:10px;border:0;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-wa{background:var(--wa);color:#0b2a16}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--text)}
+.btn-sm{padding:9px 14px;font-size:13.5px}
+
+/* hero */
+.hero{position:relative;padding:90px 0 70px;overflow:hidden;
+  background:radial-gradient(900px 500px at 85% 10%,rgba(255,106,26,.22),transparent 60%),
+             radial-gradient(700px 400px at 0% 100%,rgba(255,176,32,.08),transparent 60%),var(--bg)}
+.hero::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 22px);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,106,26,.12);border:1px solid rgba(255,106,26,.35);color:var(--accent2);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:22px}
+.hero h1{font-size:clamp(44px,7vw,82px);margin-bottom:20px}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:18px;color:var(--muted);max-width:540px;margin-bottom:30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;color:var(--muted);font-size:14px}
+.trust div{display:flex;align-items:center;gap:8px}
+.trust svg{color:var(--accent)}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.hero-card h3{font-size:26px;margin-bottom:4px}
+.hero-card .sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+.open-now{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;margin-bottom:16px}
+.open-now i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.open-now.yes{background:rgba(37,211,102,.12);color:var(--wa)}
+.open-now.no{background:rgba(255,80,80,.12);color:#ff7a7a}
+.hours{list-style:none;font-size:14.5px}
+.hours li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line)}
+.hours li:last-child{border:0}
+.hours li.today{color:var(--accent2);font-weight:700}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:40px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:border-color .2s,transform .2s}
+.svc:hover{border-color:var(--accent);transform:translateY(-3px)}
+.svc .ic{width:48px;height:48px;border-radius:12px;background:rgba(255,106,26,.12);color:var(--accent);display:grid;place-items:center;margin-bottom:16px}
+.svc h3{font-size:23px;margin-bottom:6px}
+.svc p{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+.price{font-weight:700;color:var(--accent2);font-size:15px}
+.price small{color:var(--muted);font-weight:500}
+.note{color:var(--muted);font-size:13px;margin-top:18px}
+
+/* why */
+.why{background:var(--bg2)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.why-item{padding:22px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 var(--radius) var(--radius) 0}
+.why-item b{display:block;font-family:"Barlow Condensed";font-size:36px;color:var(--accent);line-height:1}
+.why-item span{font-weight:600;display:block;margin:6px 0 4px}
+.why-item p{color:var(--muted);font-size:14px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:"Barlow Condensed";font-weight:800;font-size:54px;color:rgba(255,106,26,.25);position:absolute;top:12px;right:20px}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:14.5px}
+
+/* booking */
+.book{background:linear-gradient(135deg,#1b1410,#0f1115 60%)}
+.book .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px 13px;font:15px Inter}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.full{grid-column:1/-1}
+form .btn{justify-content:center;width:100%}
+.checks{list-style:none;margin-top:22px}
+.checks li{display:flex;gap:10px;margin-bottom:12px;color:var(--muted)}
+.checks svg{color:var(--wa);flex-shrink:0;margin-top:3px}
+
+/* reviews */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.stars{color:var(--accent2);letter-spacing:2px;margin-bottom:10px}
+.rev p{font-size:15px;margin-bottom:14px}
+.rev .who{color:var(--muted);font-size:13.5px}
+.sample-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--line);color:var(--muted);padding:3px 8px;border-radius:6px;margin-left:8px;vertical-align:middle}
+
+/* location */
+.loc .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:stretch}
+.info{display:grid;gap:14px;align-content:start;margin-top:24px}
+.info-row{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.info-row .ic{color:var(--accent);flex-shrink:0}
+.info-row b{display:block;margin-bottom:2px}
+.info-row span{color:var(--muted);font-size:14.5px}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:380px}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.3) contrast(1.05)}
+
+/* faq */
+.faq{max-width:780px;margin:40px auto 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:18px 22px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;font-size:15px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 100px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.made{display:flex;align-items:center;gap:6px}
+.made a{color:var(--accent2);font-weight:600}
+
+/* floating */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.4);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+.mobile-bar{display:none}
+
+/* photos */
+.hero-photo{position:absolute;inset:0;background:url(img/hero.jpg?v=20261208b) center/cover no-repeat;opacity:.55}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 20%,rgba(15,17,21,.6) 60%,rgba(15,17,21,.85))}
+.svc{padding:0;overflow:hidden}
+.svc .ph{height:150px;background:linear-gradient(135deg,#2a2018,#1d2129);position:relative}
+.svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.svc:hover .ph img{transform:scale(1.06)}
+.svc .body{padding:20px 22px 22px;position:relative}
+.svc .ic{position:absolute;top:-26px;left:20px;margin:0;background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.svc h3{margin-top:22px}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px;margin-top:40px}
+.gallery figure{position:relative;border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,#2a2018,#1d2129)}
+.gallery figure:first-child{grid-row:span 2}
+.gallery figure:last-child{grid-column:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-weight:600;font-size:14.5px}
+.book-photo{margin-top:26px;border-radius:var(--radius);overflow:hidden;height:220px;background:linear-gradient(135deg,#2a2018,#1d2129)}
+.book-photo img{width:100%;height:100%;object-fit:cover}
+.why-wrap{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:center}
+.why-img{border-radius:20px;overflow:hidden;height:100%;min-height:340px;background:linear-gradient(135deg,#2a2018,#1d2129)}
+.why-img img{width:100%;height:100%;object-fit:cover}
+.why-wrap .why-grid{grid-template-columns:1fr 1fr}
+img.miss{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .why-wrap{grid-template-columns:1fr}
+  .why-img{min-height:240px}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px 160px}
+  .gallery figure:first-child{grid-column:span 2;grid-row:auto}
+  .gallery figure:last-child{grid-column:span 2}
+  .gallery{grid-template-rows:240px 160px 200px}
+  .navlinks{display:none}
+  .hero .wrap,.book .wrap,.loc .wrap{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .steps,.rev-grid{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .fab{display:none}
+  .mobile-bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bg2);border-top:1px solid var(--line)}
+  .mobile-bar a{display:flex;justify-content:center;align-items:center;gap:8px;padding:15px;font-weight:700}
+  .mobile-bar a:last-child{background:var(--wa);color:#0b2a16}
+  .navright .btn-sm{display:none}
+}
+@media (max-width:520px){
+  form{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .logo small{display:none}
+}
+</style>
+<script>function imgRetry(el){
+  if(!el.dataset.retried){ el.dataset.retried="1"; el.src = el.src.split("?")[0] + "?v=" + Date.now(); }
+  else el.classList.add("miss");
+}
+</script>
+</head>
+<body>
+
+<div class="demobar">
+  <span data-ms="🔧 Ini contoh website bengkel oleh Midzone Lifestyle. Nak website macam ni untuk bengkel anda?" data-en="🔧 This is a sample workshop website by Midzone Lifestyle. Want one like this for your workshop?" data-zh="🔧 这是 Midzone Lifestyle 制作的修车厂网站样板。想要一个同样的网站吗？"></span>
+  <a href="https://wa.me/60128847566?text=Hi%20Sam%2C%20saya%20dah%20tengok%20demo%20website%20bengkel.%20Saya%20nak%20tahu%20harga." target="_blank" rel="noopener" data-ms="WhatsApp Sam →" data-en="WhatsApp Sam →" data-zh="WhatsApp Sam →"></a>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+      <span>Sample<small>SERVICE CENTRE</small></span>
+    </a>
+    <nav class="navlinks">
+      <a href="#servis" data-ms="Servis" data-en="Services" data-zh="服务"></a>
+      <a href="#kenapa" data-ms="Kenapa Kami" data-en="Why Us" data-zh="为什么选我们"></a>
+      <a href="#tempah" data-ms="Tempah" data-en="Book" data-zh="预约"></a>
+      <a href="#lokasi" data-ms="Lokasi" data-en="Location" data-zh="地址"></a>
+    </nav>
+    <div class="navright">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="en">EN</button><button data-l="ms">BM</button><button data-l="zh">中文</button>
+      </div>
+      <a class="btn btn-wa btn-sm wa-link" href="#" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.19 4.23-9.42 9.43-9.42 2.52 0 4.88.98 6.66 2.76a9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.43 9.42zm8.02-17.44A11.27 11.27 0 0 0 12.04.75C5.8.75.72 5.83.72 12.07c0 2 .52 3.94 1.51 5.66L.62 23.25l5.65-1.48a11.3 11.3 0 0 0 5.77 1.47h.01c6.24 0 11.32-5.08 11.32-11.32 0-3.02-1.18-5.87-3.31-8z"/></svg>
+        <span data-ms="WhatsApp" data-en="WhatsApp" data-zh="WhatsApp"></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-photo"></div>
+  <div class="wrap">
+    <div>
+      <div class="badge">⭐ <span data-ms="Bengkel dipercayai penduduk Cheras" data-en="Trusted by Cheras drivers" data-zh="Cheras 车主信赖的修车厂"></span></div>
+      <h1 data-ms="Servis kereta <span>cepat, jujur</span> &amp; harga jelas" data-en="Fast, <span>honest</span> car service. Clear prices." data-zh="快速 <span>诚实</span> 的汽车保养，价格透明"></h1>
+      <p data-ms="Tukar minyak hitam, brek, aircond, tayar &amp; diagnosis enjin. Tempah slot melalui WhatsApp, tak perlu tunggu lama." data-en="Oil change, brakes, aircond, tyres &amp; engine diagnosis. Book your slot on WhatsApp, no long waiting." data-zh="换机油、刹车、冷气、轮胎及引擎检测。WhatsApp 预约，不用久等。"></p>
+      <div class="cta">
+        <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.19 4.23-9.42 9.43-9.42 2.52 0 4.88.98 6.66 2.76a9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.43 9.42zm8.02-17.44A11.27 11.27 0 0 0 12.04.75C5.8.75.72 5.83.72 12.07c0 2 .52 3.94 1.51 5.66L.62 23.25l5.65-1.48a11.3 11.3 0 0 0 5.77 1.47h.01c6.24 0 11.32-5.08 11.32-11.32 0-3.02-1.18-5.87-3.31-8z"/></svg>
+          <span data-ms="Tempah via WhatsApp" data-en="Book on WhatsApp" data-zh="WhatsApp 预约"></span>
+        </a>
+        <a class="btn btn-ghost" href="tel:+60300000000">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span data-ms="Telefon" data-en="Call" data-zh="打电话"></span>
+        </a>
+      </div>
+      <div class="trust">
+        <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg><span data-ms="Sebut harga dulu" data-en="Quote before work" data-zh="先报价后施工"></span></div>
+        <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg><span data-ms="Waranti kerja" data-en="Workmanship warranty" data-zh="施工保修"></span></div>
+        <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg><span data-ms="Semua jenis kereta" data-en="All car makes" data-zh="各种车型"></span></div>
+      </div>
+    </div>
+
+    <div class="hero-card rv">
+      <div class="open-now" id="openNow"><i></i><span></span></div>
+      <h3 data-ms="Waktu Operasi" data-en="Opening Hours" data-zh="营业时间"></h3>
+      <div class="sub" data-ms="Datang terus atau tempah slot dulu" data-en="Walk in or book a slot first" data-zh="可直接来，或先预约"></div>
+      <ul class="hours" id="hours"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servis">
+  <div class="wrap">
+    <div class="eyebrow" data-ms="Servis Kami" data-en="Our Services" data-zh="我们的服务"></div>
+    <h2 data-ms="Semua keperluan kereta anda, satu tempat" data-en="Everything your car needs, in one place" data-zh="一站式汽车保养维修"></h2>
+    <p class="lead" data-ms="Harga bermula di bawah adalah anggaran. Harga sebenar ikut model kereta, kami sebut harga sebelum mula kerja." data-en="Starting prices below are estimates. Final price depends on your car model, and we always quote before we start." data-zh="以下为起价参考，实际价格视车型而定，施工前一定先报价。"></p>
+    <div class="svc-grid" id="svcGrid"></div>
+    <p class="note" data-ms="* Harga contoh sahaja. Bengkel anda boleh letak harga sendiri." data-en="* Sample prices only. Your workshop sets its own prices." data-zh="* 价格仅为示例，可改成您店的价格。"></p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="kenapa">
+  <div class="wrap">
+    <div class="eyebrow" data-ms="Kenapa Pilih Kami" data-en="Why Choose Us" data-zh="为什么选择我们"></div>
+    <h2 data-ms="Tiada kejutan bila bayar bil" data-en="No surprises on your bill" data-zh="结账没有惊吓"></h2>
+    <div class="why-wrap">
+    <div class="why-grid">
+      <div class="why-item rv"><b>10+</b><span data-ms="Tahun pengalaman" data-en="Years of experience" data-zh="年经验"></span><p data-ms="Mekanik berpengalaman untuk kereta tempatan &amp; import." data-en="Experienced mechanics for local &amp; imported cars." data-zh="本地车与进口车都熟悉的老师傅。"></p></div>
+      <div class="why-item rv"><b>RM</b><span data-ms="Harga telus" data-en="Transparent pricing" data-zh="价格透明"></span><p data-ms="Kami tunjuk part lama &amp; sebut harga sebelum tukar." data-en="We show you the old part and quote before replacing." data-zh="更换前先给您看旧零件并报价。"></p></div>
+      <div class="why-item rv"><b>1 hr</b><span data-ms="Servis ekspres" data-en="Express service" data-zh="快速保养"></span><p data-ms="Tukar minyak hitam biasa siap dalam sejam." data-en="Standard oil change done in about an hour." data-zh="一般换机油约一小时完成。"></p></div>
+      <div class="why-item rv"><b>✓</b><span data-ms="Waranti kerja" data-en="Work warranty" data-zh="施工保修"></span><p data-ms="Kerja kami dijamin, datang balik jika ada masalah." data-en="Our work is guaranteed. Come back if anything is wrong." data-zh="施工有保障，有问题随时回来。"></p></div>
+    </div>
+    <div class="why-img rv"><img src="img/mechanic-customer.jpg?v=20261208b" alt="Mechanic explaining to customer" loading="lazy" onerror="imgRetry(this)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow" data-ms="Bengkel Kami" data-en="Inside Our Workshop" data-zh="店内环境"></div>
+    <h2 data-ms="Bersih, kemas &amp; lengkap" data-en="Clean, organised &amp; fully equipped" data-zh="干净整洁，设备齐全"></h2>
+    <div class="gallery">
+      <figure class="rv"><img src="img/gallery-workshop.jpg?v=20261208b" alt="Workshop" loading="lazy" onerror="imgRetry(this)"><figcaption data-ms="Ruang kerja dengan 4 lif kereta" data-en="Work bays with 4 car lifts" data-zh="4 个升降台工位"></figcaption></figure>
+      <figure class="rv"><img src="img/gallery-diagnosis.jpg?v=20261208b" alt="Diagnosis" loading="lazy" onerror="imgRetry(this)"><figcaption data-ms="Scanner diagnosis moden" data-en="Modern diagnostic scanner" data-zh="现代电脑检测仪"></figcaption></figure>
+      <figure class="rv"><img src="img/gallery-parts.jpg?v=20261208b" alt="Parts" loading="lazy" onerror="imgRetry(this)"><figcaption data-ms="Part &amp; minyak berkualiti" data-en="Quality parts &amp; oils" data-zh="优质零件与机油"></figcaption></figure>
+      <figure class="rv"><img src="img/gallery-handover.jpg?v=20261208b" alt="Car handover" loading="lazy" onerror="imgRetry(this)"><figcaption data-ms="Kereta siap, sedia diambil" data-en="Ready for collection" data-zh="完工交车"></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow" data-ms="Cara Tempah" data-en="How It Works" data-zh="预约流程"></div>
+    <h2 data-ms="3 langkah mudah" data-en="3 easy steps" data-zh="简单三步"></h2>
+    <div class="steps">
+      <div class="step rv"><h3 data-ms="WhatsApp kami" data-en="WhatsApp us" data-zh="WhatsApp 我们"></h3><p data-ms="Beritahu model kereta &amp; masalah. Hantar gambar jika ada." data-en="Tell us your car model &amp; the problem. Send a photo if you can." data-zh="告诉我们车型和问题，可附上照片。"></p></div>
+      <div class="step rv"><h3 data-ms="Dapat sebut harga" data-en="Get a quote" data-zh="获得报价"></h3><p data-ms="Kami bagi anggaran harga &amp; slot masa yang sesuai." data-en="We send an estimated price &amp; a time slot that suits you." data-zh="我们给您预估价格和合适时段。"></p></div>
+      <div class="step rv"><h3 data-ms="Hantar &amp; ambil" data-en="Drop off &amp; collect" data-zh="送车取车"></h3><p data-ms="Kami update melalui WhatsApp sampai kereta siap." data-en="We update you on WhatsApp until your car is ready." data-zh="WhatsApp 随时更新进度直到完工。"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="book" id="tempah">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" data-ms="Tempah Slot" data-en="Book a Slot" data-zh="预约时段"></div>
+      <h2 data-ms="Tempah dalam 30 saat" data-en="Book in 30 seconds" data-zh="30 秒完成预约"></h2>
+      <p class="lead" data-ms="Isi borang, tekan butang, dan mesej terus masuk WhatsApp bengkel. Tiada app, tiada daftar akaun." data-en="Fill in the form, tap the button, and the message goes straight to the workshop's WhatsApp. No app, no sign-up." data-zh="填表后按一下，信息直接发到修车厂 WhatsApp。无需下载、无需注册。"></p>
+      <ul class="checks">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg><span data-ms="Balas dalam waktu operasi" data-en="Replies during opening hours" data-zh="营业时间内回复"></span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg><span data-ms="Boleh tukar atau batal slot" data-en="Change or cancel anytime" data-zh="可随时更改或取消"></span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg><span data-ms="Tiada caj tempahan" data-en="No booking fee" data-zh="不收预约费"></span></li>
+      </ul>
+      <div class="book-photo"><img src="img/booking-whatsapp.jpg?v=20261208b" alt="Booking on WhatsApp" loading="lazy" onerror="imgRetry(this)"></div>
+    </div>
+    <form id="bookForm" class="rv">
+      <div><label data-ms="Nama" data-en="Name" data-zh="姓名"></label><input id="fName" required></div>
+      <div><label data-ms="Model kereta" data-en="Car model" data-zh="车型"></label><input id="fCar" placeholder="Myvi 2019" required></div>
+      <div><label data-ms="Servis" data-en="Service" data-zh="服务"></label><select id="fSvc"></select></div>
+      <div><label data-ms="Tarikh" data-en="Date" data-zh="日期"></label><input id="fDate" type="date" required></div>
+      <div class="full"><label data-ms="Masalah / nota (pilihan)" data-en="Problem / notes (optional)" data-zh="问题 / 备注（可选）"></label><textarea id="fNote" rows="3"></textarea></div>
+      <div class="full"><button class="btn btn-wa" type="submit">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+        <span data-ms="Hantar tempahan via WhatsApp" data-en="Send booking on WhatsApp" data-zh="通过 WhatsApp 发送预约"></span></button></div>
+    </form>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow" data-ms="Ulasan Pelanggan" data-en="Customer Reviews" data-zh="顾客评价"></div>
+    <h2><span data-ms="Apa kata pelanggan" data-en="What customers say" data-zh="顾客怎么说"></span><span class="sample-tag" data-ms="Contoh" data-en="Sample" data-zh="示例"></span></h2>
+    <p class="lead" data-ms="Di website sebenar, kami letak ulasan Google asli bengkel anda di sini." data-en="On your real website, we place your workshop's real Google reviews here." data-zh="正式网站会放上您店真实的 Google 评价。"></p>
+    <div class="rev-grid">
+      <div class="rev rv"><div class="stars">★★★★★</div><p data-ms="&quot;Harga diberitahu awal, tiada caj tersembunyi. Kereta siap ikut masa.&quot;" data-en="&quot;Price told upfront, no hidden charges. Car ready on time.&quot;" data-zh="“先报价，没有隐藏收费，准时交车。”"></p><div class="who" data-ms="Contoh ulasan pelanggan" data-en="Sample customer review" data-zh="顾客评价示例"></div></div>
+      <div class="rev rv"><div class="stars">★★★★★</div><p data-ms="&quot;Aircond sejuk balik. Mekanik terangkan masalah dengan jelas.&quot;" data-en="&quot;Aircond is cold again. Mechanic explained the problem clearly.&quot;" data-zh="“冷气恢复冰凉，师傅讲解很清楚。”"></p><div class="who" data-ms="Contoh ulasan pelanggan" data-en="Sample customer review" data-zh="顾客评价示例"></div></div>
+      <div class="rev rv"><div class="stars">★★★★★</div><p data-ms="&quot;Tempah melalui WhatsApp, sampai terus masuk bengkel. Senang.&quot;" data-en="&quot;Booked on WhatsApp, drove straight in. So easy.&quot;" data-zh="“WhatsApp 预约，到了直接进厂，很方便。”"></p><div class="who" data-ms="Contoh ulasan pelanggan" data-en="Sample customer review" data-zh="顾客评价示例"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="loc why" id="lokasi">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" data-ms="Lokasi &amp; Hubungi" data-en="Location &amp; Contact" data-zh="地址与联系"></div>
+      <h2 data-ms="Mudah dicari di Cheras" data-en="Easy to find in Cheras" data-zh="Cheras 好找好停车"></h2>
+      <div class="info">
+        <div class="info-row"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><b data-ms="Alamat" data-en="Address" data-zh="地址"></b><span>No. XX, Jalan Contoh, Taman Contoh, 56000 Cheras, Kuala Lumpur</span></div></div>
+        <div class="info-row"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><div><b data-ms="Telefon / WhatsApp" data-en="Phone / WhatsApp" data-zh="电话 / WhatsApp"></b><span>01X-XXX XXXX</span></div></div>
+        <div class="info-row"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><div><b data-ms="Parkir" data-en="Parking" data-zh="停车"></b><span data-ms="Parkir pelanggan depan bengkel" data-en="Customer parking in front of the workshop" data-zh="店前有顾客停车位"></span></div></div>
+        <a class="btn btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Cheras+Kuala+Lumpur" target="_blank" rel="noopener" style="justify-self:start">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          <span data-ms="Buka di Google Maps / Waze" data-en="Open in Google Maps / Waze" data-zh="用 Google Maps / Waze 导航"></span></a>
+      </div>
+    </div>
+    <div class="map rv">
+      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map" src="https://maps.google.com/maps?q=Cheras%2C%20Kuala%20Lumpur&amp;z=14&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow" style="text-align:center" data-ms="Soalan Lazim" data-en="FAQ" data-zh="常见问题"></div>
+    <h2 style="text-align:center" data-ms="Ada soalan?" data-en="Got questions?" data-zh="有疑问？"></h2>
+    <div class="faq">
+      <details><summary data-ms="Perlu tempah dulu atau boleh walk-in?" data-en="Do I need to book, or can I walk in?" data-zh="需要预约吗？可以直接来吗？"></summary><p data-ms="Boleh walk-in, tapi tempah dulu melalui WhatsApp supaya tak perlu tunggu." data-en="Walk-ins are welcome, but booking on WhatsApp first means no waiting." data-zh="欢迎直接来，但先 WhatsApp 预约就不用等。"></p></details>
+      <details><summary data-ms="Servis kereta yang masih dalam waranti?" data-en="Do you service cars still under warranty?" data-zh="保修期内的车可以来保养吗？"></summary><p data-ms="Ya. Kami guna minyak &amp; part ikut spesifikasi pengeluar dan beri resit lengkap." data-en="Yes. We use oil &amp; parts to manufacturer spec and give a full receipt." data-zh="可以。我们使用原厂规格机油零件，并提供完整收据。"></p></details>
+      <details><summary data-ms="Boleh bayar guna e-wallet?" data-en="Can I pay by e-wallet?" data-zh="可以用电子钱包付款吗？"></summary><p data-ms="Boleh. Tunai, kad, DuitNow QR, Touch 'n Go &amp; GrabPay." data-en="Yes. Cash, card, DuitNow QR, Touch 'n Go &amp; GrabPay." data-zh="可以。现金、刷卡、DuitNow QR、Touch 'n Go 及 GrabPay。"></p></details>
+      <details><summary data-ms="Berapa lama servis biasa?" data-en="How long does a normal service take?" data-zh="一般保养要多久？"></summary><p data-ms="Tukar minyak hitam biasa lebih kurang 1 jam. Kerja besar kami beritahu anggaran masa dulu." data-en="A standard oil change takes about 1 hour. For bigger jobs we tell you the estimated time first." data-zh="一般换机油约 1 小时，大工程会先告知预计时间。"></p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> Sample Service Centre <span class="sample-tag" data-ms="Demo" data-en="Demo" data-zh="示例"></span></div>
+    <div class="made"><span data-ms="Website oleh" data-en="Website by" data-zh="网站制作："></span> <a href="https://midzone.lifestyle/" target="_blank" rel="noopener">Midzone Lifestyle</a></div>
+  </div>
+</footer>
+
+<a class="fab wa-link" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.19 4.23-9.42 9.43-9.42 2.52 0 4.88.98 6.66 2.76a9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.43 9.42zm8.02-17.44A11.27 11.27 0 0 0 12.04.75C5.8.75.72 5.83.72 12.07c0 2 .52 3.94 1.51 5.66L.62 23.25l5.65-1.48a11.3 11.3 0 0 0 5.77 1.47h.01c6.24 0 11.32-5.08 11.32-11.32 0-3.02-1.18-5.87-3.31-8z"/></svg>
+</a>
+<div class="mobile-bar">
+  <a href="tel:+60300000000">📞 <span data-ms="Telefon" data-en="Call" data-zh="电话"></span></a>
+  <a class="wa-link" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+
+<script>
+/* DEMO: all WhatsApp buttons go to Midzone Lifestyle (Sam). For a client, change WA_NUMBER. */
+const WA_NUMBER = "60128847566";
+const WA_PREFIX = "[DEMO BENGKEL] ";
+
+const SVC_IMG = ["oil", "brakes", "aircond", "tyres", "battery", "diagnosis", "gearbox", "suspension"];
+const SERVICES = [
+  {ic:'<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>', ms:["Tukar Minyak Hitam","Minyak enjin, penapis minyak &amp; pemeriksaan 20 perkara."], en:["Oil Change","Engine oil, oil filter &amp; 20-point check."], zh:["更换机油","机油、机油滤芯及 20 项检查。"], p:"RM 99"},
+  {ic:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>', ms:["Brek","Tukar pad brek, skim disc &amp; minyak brek."], en:["Brakes","Brake pads, disc skimming &amp; brake fluid."], zh:["刹车","换刹车片、磨刹车碟及刹车油。"], p:"RM 120"},
+  {ic:'<path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/>', ms:["Aircond Kereta","Gas aircond, cuci cooling coil &amp; servis kompresor."], en:["Car Aircond","Aircond gas top-up, cooling coil cleaning &amp; compressor."], zh:["汽车冷气","加冷气、洗冷气格及压缩机维修。"], p:"RM 80"},
+  {ic:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>', ms:["Tayar &amp; Alignment","Tukar tayar, balancing &amp; alignment."], en:["Tyres &amp; Alignment","New tyres, balancing &amp; alignment."], zh:["轮胎与定位","换轮胎、平衡及四轮定位。"], p:"RM 40"},
+  {ic:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4h8v3M7 13h2m6 0h2"/>', ms:["Bateri","Uji &amp; tukar bateri, servis di tempat."], en:["Battery","Battery test &amp; replacement, on-site service."], zh:["电池","电池检测与更换，可上门。"], p:"RM 180"},
+  {ic:'<path d="M3 12h4l3-9 4 18 3-9h4"/>', ms:["Diagnosis Enjin","Scan komputer untuk lampu check engine."], en:["Engine Diagnosis","Computer scan for check-engine light."], zh:["引擎检测","电脑扫描检查引擎灯故障。"], p:"RM 50"},
+  {ic:'<path d="M5 12h14M5 12l4-4M5 12l4 4"/><path d="M19 6v12"/>', ms:["Gearbox &amp; Clutch","Minyak gear, servis auto &amp; manual."], en:["Gearbox &amp; Clutch","Gear oil, auto &amp; manual servicing."], zh:["变速箱与离合器","变速箱油，自动与手动保养。"], p:"RM 150"},
+  {ic:'<path d="M3 17h18M6 17V9l6-5 6 5v8"/>', ms:["Suspension &amp; Absorber","Tukar absorber, bush &amp; link."], en:["Suspension &amp; Absorbers","Absorbers, bushes &amp; links."], zh:["避震与底盘","更换避震器、胶套及连杆。"], p:"RM 200"}
+];
+
+const HOURS = [ // 0=Sun
+  {d:{ms:"Ahad",en:"Sunday",zh:"星期日"},h:null},
+  {d:{ms:"Isnin",en:"Monday",zh:"星期一"},h:[9,18]},
+  {d:{ms:"Selasa",en:"Tuesday",zh:"星期二"},h:[9,18]},
+  {d:{ms:"Rabu",en:"Wednesday",zh:"星期三"},h:[9,18]},
+  {d:{ms:"Khamis",en:"Thursday",zh:"星期四"},h:[9,18]},
+  {d:{ms:"Jumaat",en:"Friday",zh:"星期五"},h:[9,18]},
+  {d:{ms:"Sabtu",en:"Saturday",zh:"星期六"},h:[9,15]}
+];
+const T = {
+  closed:{ms:"Tutup",en:"Closed",zh:"休息"},
+  openNow:{ms:"Buka sekarang",en:"Open now",zh:"营业中"},
+  closedNow:{ms:"Tutup sekarang",en:"Closed now",zh:"已打烊"},
+  from:{ms:"dari",en:"from",zh:"起"},
+  waHello:{ms:"Hi, saya nak tanya pasal servis kereta.",en:"Hi, I'd like to ask about car service.",zh:"你好，我想询问汽车保养。"},
+  bk:{ms:["Tempahan Servis","Nama","Kereta","Servis","Tarikh","Nota"],en:["Service Booking","Name","Car","Service","Date","Notes"],zh:["保养预约","姓名","车型","服务","日期","备注"]}
+};
+
+let lang = "en";
+try{ lang = localStorage.getItem("demoLang2") || "en"; }catch(e){}
+
+const fmt = n => (n<10?"0":"")+n+":00";
+function nowKL(){ // Malaysia time regardless of viewer's device
+  const d = new Date(Date.now() + (new Date().getTimezoneOffset()+480)*60000);
+  return {day:d.getDay(), hour:d.getHours()+d.getMinutes()/60};
+}
+
+function render(){
+  document.documentElement.lang = lang==="zh"?"zh":lang;
+  document.querySelectorAll("[data-"+lang+"]").forEach(el=>el.innerHTML = el.getAttribute("data-"+lang));
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.l===lang));
+
+  document.getElementById("svcGrid").innerHTML = SERVICES.map((s,i)=>`
+    <div class="svc rv in"><div class="ph"><img src="img/svc-${SVC_IMG[i]}.jpg?v=20261208b" alt="" loading="lazy" onerror="imgRetry(this)"></div><div class="body"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${s.ic}</svg></div>
+    <h3>${s[lang][0]}</h3><p>${s[lang][1]}</p><div class="price"><small>${T.from[lang]}</small> ${s.p}</div></div></div>`).join("");
+
+  const sel = document.getElementById("fSvc");
+  sel.innerHTML = SERVICES.map(s=>{const t=s[lang][0].replace(/&amp;/g,"&");return `<option>${t}</option>`}).join("");
+
+  const {day,hour} = nowKL();
+  document.getElementById("hours").innerHTML = [1,2,3,4,5,6,0].map(i=>{
+    const r = HOURS[i];
+    return `<li class="${i===day?"today":""}"><span>${r.d[lang]}</span><span>${r.h?fmt(r.h[0])+" – "+fmt(r.h[1]):T.closed[lang]}</span></li>`;
+  }).join("");
+  const h = HOURS[day].h, open = h && hour>=h[0] && hour<h[1];
+  const on = document.getElementById("openNow");
+  on.className = "open-now "+(open?"yes":"no");
+  on.querySelector("span").textContent = open?T.openNow[lang]:T.closedNow[lang];
+
+  const hello = "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(WA_PREFIX+T.waHello[lang]);
+  document.querySelectorAll(".wa-link").forEach(a=>a.href=hello);
+}
+
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{
+  lang=b.dataset.l; try{localStorage.setItem("demoLang2",lang)}catch(e){} render();
+});
+
+document.getElementById("fDate").min = new Date().toISOString().slice(0,10);
+document.getElementById("bookForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const L=T.bk[lang], v=id=>document.getElementById(id).value.trim();
+  const msg = `${WA_PREFIX}${L[0]}\n${L[1]}: ${v("fName")}\n${L[2]}: ${v("fCar")}\n${L[3]}: ${v("fSvc")}\n${L[4]}: ${v("fDate")}`+(v("fNote")?`\n${L[5]}: ${v("fNote")}`:"");
+  window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
+});
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+render();
+
+const io = new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
