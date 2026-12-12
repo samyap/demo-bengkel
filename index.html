@@ -16,15 +16,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Workshop demo. Concrete-grey page, navy ink, a blue price board with yellow price tags (the one bold element). */
+/* Workshop demo. Concrete-grey page, navy ink, a blue price board with yellow price tags.
+   Motion (GSAP + ScrollTrigger in /vendor): sparks, kinetic headline, pinned hero that zooms into the photo and
+   closes a roller shutter (mask), pop-in price tags, a rev-counter needle scrubbed by scroll, a horizontal workshop tour,
+   a pinned "3 steps" road with a car driving along, a liquid wave that sloshes (shape morph), parallax and reveals.
+   With "reduce motion" or without GSAP it is a normal page. */
 :root{
   --concrete:#eceee9; --white:#fff; --ink:#18202c; --ink-2:#4c5664; --line:#d6d9d2;
-  --blue:#1d3f7a; --blue-2:#25519b; --yellow:#f6c02c; --wa:#1fa855; --wa-dk:#178a45; --red:#c2412d;
-  --font:"Archivo","Noto Sans SC",system-ui,sans-serif; --r:10px;
+  --blue:#1d3f7a; --blue-2:#25519b; --blue-3:#12295a; --yellow:#f6c02c; --spark:#ff9b2f; --wa:#1fa855; --wa-dk:#178a45; --red:#c2412d;
+  --font:"Archivo","Noto Sans SC",system-ui,sans-serif; --r:10px; --hh:72px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 17px/1.6 var(--font);color:var(--ink);background:var(--concrete)}
+html{-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 var(--font);color:var(--ink);background:var(--concrete);overflow-x:clip;padding-top:calc(var(--hh) + var(--mzbar,0px))}
 html:lang(zh) body{line-height:1.75}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -33,16 +37,17 @@ a{color:inherit}
 h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.025em}
 html:lang(zh) h1,html:lang(zh) h2,html:lang(zh) h3{letter-spacing:.01em;line-height:1.25}
 p{max-width:62ch}
+.kt .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.kt .wi{display:inline-block;will-change:transform}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px/1 var(--font);text-decoration:none;border:0;cursor:pointer;
-  padding:15px 22px;border-radius:var(--r);transition:background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px/1 var(--font);text-decoration:none;border:0;cursor:pointer;padding:15px 22px;border-radius:var(--r);transition:background .15s,transform .15s}
+.btn:hover{transform:translateY(-2px)}
 .btn svg{width:20px;height:20px;flex:none}
 .btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:var(--wa-dk)}
 .btn-line{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
 
-/* header */
-header{position:sticky;top:0;z-index:40;background:var(--white);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:26px;height:72px}
+header{position:fixed;left:0;right:0;top:var(--mzbar,0px);z-index:60;height:var(--hh);background:var(--white);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;height:100%}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
 .logo .mark{width:42px;height:42px;border-radius:9px;background:var(--blue);display:grid;place-items:center;flex:none}
 .logo .mark svg{width:24px;height:24px;stroke:var(--yellow)}
@@ -56,20 +61,22 @@ header{position:sticky;top:0;z-index:40;background:var(--white);border-bottom:1p
 .lang button.on{background:var(--ink);color:#fff}
 .nav .btn{padding:12px 16px;font-size:15px}
 
-/* hero */
-.hero{padding:44px 0 64px}
-.hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:52px;align-items:center}
+/* 1. hero (pinned when motion is on) */
+.hero{position:relative;padding:44px 0 64px;overflow:hidden}
+.fx .hero{height:calc(100svh - var(--hh) - var(--mzbar,0px));min-height:600px;padding:0;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:52px;align-items:center;width:min(1160px,100% - 40px)}
 .badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-weight:600;font-size:14px;margin-bottom:22px}
 .badge i{width:22px;height:22px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-style:normal;font-size:12px}
-.hero h1{font-size:clamp(40px,5vw,66px);margin-bottom:20px}
+.hero h1{font-size:clamp(40px,5.2vw,70px);margin-bottom:20px}
 .hero p.lead{font-size:19px;color:var(--ink-2);margin-bottom:28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-weight:600;font-size:15px}
 .trust div{display:flex;align-items:center;gap:8px}
 .trust svg{width:20px;height:20px;stroke:var(--wa);flex:none}
 .hero-photo{position:relative}
-.hero-photo .ph{border-radius:14px;overflow:hidden;aspect-ratio:5/4;position:relative}
+.hero-photo .ph{border-radius:14px;overflow:hidden;aspect-ratio:5/4;position:relative;background:var(--ink)}
 .hero-photo .ph img{width:100%;height:100%;object-fit:cover}
+#sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .hours-card{position:absolute;left:-28px;bottom:-34px;width:290px;background:var(--white);border-radius:12px;padding:18px 20px;box-shadow:0 18px 40px -18px rgba(24,32,44,.45);z-index:5}
 .hours-card h3{font-size:17px;letter-spacing:-.01em;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .open-now{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:999px}
@@ -78,53 +85,79 @@ header{position:sticky;top:0;z-index:40;background:var(--white);border-bottom:1p
 .hours{list-style:none;font-size:14px}
 .hours li{display:flex;justify-content:space-between;padding:4px 0;border-top:1px dashed var(--line)}
 .hours li.today{font-weight:700;color:var(--blue-2)}
+/* the roller shutter that comes down at the end of the hero */
+.shutter{position:absolute;inset:0;z-index:20;display:none;place-items:center;text-align:center;color:#fff;
+  background:repeating-linear-gradient(180deg,var(--blue) 0 34px,var(--blue-3) 34px 37px,var(--blue-2) 37px 40px);clip-path:inset(0 0 100% 0)}
+.shutter h2{font-size:clamp(54px,10vw,150px);color:#fff;text-shadow:0 4px 0 var(--blue-3)}
+.shutter p{margin:14px auto 0;color:#d6e0f5;font-size:18px}
+.shutter::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:var(--blue-3);box-shadow:0 -2px 0 var(--yellow) inset}
+.fx .shutter{display:grid}
 
 section{padding:84px 0}
 .sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:36px}
 .sec-h h2{font-size:clamp(32px,3.8vw,48px)}
 .sec-h p{color:var(--ink-2)}
 
-/* price board */
-.board{background:var(--blue);color:#fff;border-radius:16px;padding:34px 38px 30px;box-shadow:0 2px 0 #12295a inset}
+/* 2. price board */
+.svc-sec{background:var(--blue);color:#fff;padding:70px 0 80px}
 .board-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;align-items:end;padding-bottom:18px;border-bottom:2px solid rgba(255,255,255,.25);margin-bottom:6px}
 .board-h h2{font-size:clamp(30px,3.6vw,46px);color:#fff}
 .board-h p{color:rgba(255,255,255,.8);font-size:15.5px}
 .svc-list{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
 .svc{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.16)}
-.svc .ph{position:relative;width:76px;height:58px;border-radius:7px;overflow:hidden;background:#12295a}
+.svc .ph{position:relative;width:76px;height:58px;border-radius:7px;overflow:hidden;background:var(--blue-3)}
 .svc .ph img{width:100%;height:100%;object-fit:cover}
 .svc h3{font-size:18.5px;letter-spacing:-.01em;margin-bottom:2px}
 .svc p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.45}
 .svc .price{background:var(--yellow);color:var(--ink);font-weight:800;font-size:16px;padding:7px 10px;border-radius:6px;white-space:nowrap;text-align:right;line-height:1.1}
 .svc .price small{display:block;font-weight:600;font-size:11.5px}
-.board .note{font-size:13.5px;color:rgba(255,255,255,.7);margin-top:16px}
+.svc-sec .note{font-size:13.5px;color:rgba(255,255,255,.7);margin-top:16px}
 
-/* why */
+/* 3. why: rev counter */
 .why .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
 .why-list{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;margin-top:8px}
 .why-item b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--blue);line-height:1}
 .why-item span{display:block;font-weight:700;margin:8px 0 4px}
 .why-item p{font-size:15px;color:var(--ink-2)}
+.why-art{position:relative}
 .why-img{position:relative;border-radius:14px;overflow:hidden}
 .why-img img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.gauge{position:absolute;left:-40px;bottom:-30px;width:190px;height:190px;border-radius:50%;background:var(--ink);box-shadow:0 20px 40px -18px rgba(0,0,0,.6);z-index:5}
+.gauge svg{width:100%;height:100%}
+.gauge .lbl{position:absolute;left:0;right:0;bottom:34px;text-align:center;color:#fff;font-weight:800;font-size:22px;line-height:1}
+.gauge .lbl small{display:block;font-size:10.5px;font-weight:600;color:#aab4c4;margin-top:3px}
 
-/* gallery */
-.gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:240px 240px;gap:12px}
-.gallery figure{position:relative;border-radius:12px;overflow:hidden;background:#cfd3cb}
-.gallery figure:first-child{grid-row:span 2}
-.gallery figure:last-child{grid-column:span 2}
-.gallery img{width:100%;height:100%;object-fit:cover}
-.gallery figcaption{position:absolute;left:10px;bottom:10px;z-index:4;background:var(--white);font-weight:600;font-size:14px;padding:6px 11px;border-radius:7px}
+/* 4. workshop tour: horizontal scroll */
+.tour{background:var(--ink);color:#fff;overflow:hidden;padding:0}
+.tour .sec-h{padding-top:84px}
+.tour .sec-h h2{color:#fff}.tour .sec-h p{color:#aab4c4}
+.tour-wrap{padding:0 0 84px}
+.fx .tour-wrap{height:calc(100svh - var(--hh) - var(--mzbar,0px));display:flex;flex-direction:column;justify-content:center;padding:0}
+.tour-track{display:flex;gap:22px;padding:0 max(20px,calc((100vw - 1160px)/2));width:max-content}
+.no-fx .tour-track,.reduce .tour-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
+.tour figure{position:relative;flex:none;width:min(560px,80vw);aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#2a3140;scroll-snap-align:start}
+.tour figure.tall{width:min(360px,62vw);aspect-ratio:3/4}
+.tour img{width:110%;height:100%;object-fit:cover;max-width:none}
+.tour figcaption{position:absolute;left:12px;bottom:12px;z-index:4;background:var(--yellow);color:var(--ink);font-weight:700;font-size:14.5px;padding:7px 12px;border-radius:7px}
+.fx .tour .sec-h{padding-top:0;margin-bottom:28px}
 
-/* steps (a real sequence) */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
-.step{background:var(--white);border-radius:12px;padding:26px 24px}
-.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:var(--yellow);font-weight:800;margin-bottom:16px}
+/* 5. steps: pinned road with a car */
+.steps-sec{padding:84px 0}
+.fx .steps-sec{height:calc(100svh - var(--hh) - var(--mzbar,0px));padding:0;display:flex;align-items:center}
+.road{position:relative;height:60px;margin:10px 0 34px}
+.road svg{width:100%;height:100%;overflow:visible}
+.road .car{position:absolute;left:0;top:50%;width:64px;height:34px;transform:translate(-50%,-50%)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--white);border-radius:12px;padding:26px 24px;transition:box-shadow .3s,transform .3s}
+.step.on{box-shadow:0 0 0 3px var(--yellow);transform:translateY(-4px)}
+.step .n{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:var(--yellow);font-weight:800;margin-bottom:16px}
 .step h3{font-size:21px;margin-bottom:6px;letter-spacing:-.015em}
 .step p{font-size:15.5px;color:var(--ink-2)}
 
-/* booking */
-.book{background:var(--white)}
+/* 6. booking with a liquid edge */
+.wave{display:block;width:100%;height:90px;background:var(--concrete)}
+.wave path{fill:var(--white)}
+.book{background:var(--white);padding-top:40px}
 .book .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
 .book h2{font-size:clamp(32px,3.8vw,48px);margin-bottom:14px}
 .book .lead{color:var(--ink-2);margin-bottom:20px}
@@ -140,7 +173,6 @@ section{padding:84px 0}
 #bookForm input:focus,#bookForm select:focus,#bookForm textarea:focus{outline:none;border-color:var(--blue-2)}
 #bookForm .btn{width:100%;padding:17px}
 
-/* reviews */
 .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .rev{background:var(--white);border-radius:12px;padding:24px}
 .stars{color:#e8a400;letter-spacing:2px;margin-bottom:10px}
@@ -148,7 +180,6 @@ section{padding:84px 0}
 .rev .who{font-size:13.5px;color:var(--ink-2)}
 .sample-tag{display:inline-block;vertical-align:middle;margin-left:10px;font-size:13px;font-weight:700;letter-spacing:0;background:var(--yellow);color:var(--ink);padding:4px 9px;border-radius:6px}
 
-/* location */
 .loc .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:stretch}
 .info{display:grid;gap:18px;align-content:start}
 .info-row{display:flex;gap:14px;align-items:flex-start}
@@ -157,7 +188,6 @@ section{padding:84px 0}
 .map{border-radius:14px;overflow:hidden;min-height:340px;background:#d9dcd5}
 .map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
 
-/* faq */
 .faq{max-width:780px;display:grid;gap:10px}
 .faq details{background:var(--white);border-radius:10px;padding:0 20px}
 .faq summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:14px}
@@ -166,10 +196,16 @@ section{padding:84px 0}
 .faq details[open] summary::after{content:"–"}
 .faq details p{padding:0 0 18px;color:var(--ink-2)}
 
+/* 7. final call: kinetic + sparks */
+.final{position:relative;background:var(--blue);color:#fff;text-align:center;padding:120px 0;overflow:hidden}
+#sparks2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.final h2{position:relative;font-size:clamp(48px,8vw,120px);color:#fff;margin-bottom:16px}
+.final p{position:relative;margin:0 auto 30px;color:#d6e0f5;font-size:19px}
+.final .btn{position:relative}
+
 footer{background:var(--ink);color:#c9ced6;padding:30px 0;font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 footer a{color:#fff}
-
 .fab{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
 .fab svg{width:30px;height:30px;fill:#fff}
 .mobile-bar{display:none}
@@ -177,31 +213,33 @@ footer a{color:#fff}
 @media (max-width:980px){
   .navlinks{display:none}
   .hero .wrap,.why .wrap,.book .wrap,.loc .wrap{grid-template-columns:1fr}
+  .fx .hero{height:auto;min-height:0;padding:28px 0 60px}
   .hero-photo{margin-bottom:40px}
   .hours-card{left:12px;bottom:-30px}
   .svc-list{grid-template-columns:1fr}
   .why-img img{aspect-ratio:16/10}
+  .gauge{left:auto;right:12px;bottom:-40px;width:150px;height:150px}.gauge .lbl{bottom:26px;font-size:18px}
   .rev-grid,.steps{grid-template-columns:1fr}
+  .fx .steps-sec{height:auto;padding:70px 0}
+  .road{display:none}
 }
 @media (max-width:640px){
   body{font-size:16px}
-  .nav{gap:10px;height:64px}
+  :root{--hh:64px}
+  .nav{gap:10px}
   .logo > span:not(.mark){font-size:16px}.logo small{display:none}.logo .mark{width:36px;height:36px}
   .nav .btn{display:none}
-  .hero{padding:28px 0 56px}
   .hero p.lead{font-size:17px}
   .hours-card{position:relative;left:auto;bottom:auto;width:auto;margin:-40px 12px 0}
   .hero-photo{margin-bottom:0}
   section{padding:60px 0}
-  .board{padding:24px 18px;border-radius:12px}
   .svc{grid-template-columns:56px 1fr auto;gap:12px}
   .svc .ph{width:56px;height:46px}
   .svc h3{font-size:16.5px}.svc p{font-size:13px}
   .svc .price{font-size:14px;padding:6px 8px}.svc .price small{font-size:10.5px}
   .why-list{grid-template-columns:1fr 1fr;gap:22px 18px}
-  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:none}
-  .gallery figure{aspect-ratio:1}.gallery figure:first-child{grid-row:auto;grid-column:span 2;aspect-ratio:16/10}.gallery figure:last-child{grid-column:auto}
   #bookForm{grid-template-columns:1fr;padding:20px}
+  .wave{height:50px}
   .fab{display:none}
   .mobile-bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--white);border-top:1px solid var(--line)}
   .mobile-bar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;font-weight:700;text-decoration:none}
@@ -231,11 +269,11 @@ footer a{color:#fff}
 
 <main id="top">
 
-<section class="hero">
+<section class="hero" id="hero">
   <div class="wrap">
-    <div>
+    <div class="hero-copy">
       <div class="badge"><i>★</i><span data-ms="Bengkel pilihan pemandu Cheras" data-en="Trusted by Cheras drivers" data-zh="Cheras 车主信赖的修车厂"></span></div>
-      <h1 data-ms="Servis kereta yang cepat, jujur dan harga jelas." data-en="Fast, honest car service with clear prices." data-zh="快速、诚实的汽车保养，价格透明。"></h1>
+      <h1 class="kt" id="heroH" data-ms="Servis kereta yang cepat, jujur dan harga jelas." data-en="Fast, honest car service with clear prices." data-zh="快速、诚实的汽车保养，价格透明。"></h1>
       <p class="lead" data-ms="Tukar minyak hitam, brek, aircond, tayar dan diagnosis enjin. Tempah slot melalui WhatsApp, tak perlu tunggu lama." data-en="Oil change, brakes, aircond, tyres and engine diagnosis. Book your slot on WhatsApp and skip the long wait." data-zh="换机油、刹车、冷气、轮胎及引擎检测。WhatsApp 预约，不用久等。"></p>
       <div class="cta">
         <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span data-ms="Tempah di WhatsApp" data-en="Book on WhatsApp" data-zh="WhatsApp 预约"></span></a>
@@ -247,70 +285,88 @@ footer a{color:#fff}
         <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ms="Semua jenis kereta" data-en="All car makes" data-zh="各种车型"></span></div>
       </div>
     </div>
-    <div class="hero-photo">
-      <div class="ph"><img src="img/hero.jpg?v=20261208b" alt="Car on a lift in the workshop" width="1920" height="1072"></div>
-      <div class="hours-card">
+    <div class="hero-photo" id="heroPhoto">
+      <div class="ph" id="heroPh"><img id="heroImg" src="img/hero.jpg?v=20261208b" alt="Car on a lift in the workshop" width="1920" height="1072"></div>
+      <canvas id="sparks" aria-hidden="true"></canvas>
+      <div class="hours-card" id="hoursCard">
         <h3><span data-ms="Waktu operasi" data-en="Opening hours" data-zh="营业时间"></span><span class="open-now" id="openNow"><i></i><span></span></span></h3>
         <ul class="hours" id="hours"></ul>
       </div>
     </div>
   </div>
+  <div class="shutter" id="shutter" aria-hidden="true"><div><h2 class="kt" id="shutH" data-ms="Servis dan harga" data-en="Services and prices" data-zh="服务与价格"></h2><p data-ms="Harga jelas, sebelum kami mula." data-en="Clear prices, before we start." data-zh="开工前，价格先讲清楚。"></p></div></div>
 </section>
 
-<section id="servis" style="padding-top:40px">
+<section class="svc-sec" id="servis">
   <div class="wrap">
-    <div class="board">
-      <div class="board-h">
-        <h2 data-ms="Servis dan harga" data-en="Services and prices" data-zh="服务与价格"></h2>
-        <p data-ms="Harga bermula. Harga sebenar ikut model kereta, kami sebut harga sebelum mula kerja." data-en="Starting prices. The final price depends on your car, and we always quote before we start." data-zh="以下为起价，实际价格视车型而定，施工前一定先报价。"></p>
-      </div>
-      <div class="svc-list" id="svcGrid"></div>
-      <p class="note" data-ms="* Harga contoh sahaja. Bengkel anda boleh letak harga sendiri." data-en="* Sample prices only. Your workshop sets its own prices." data-zh="* 价格仅为示例，可改成您店的价格。"></p>
+    <div class="board-h">
+      <h2 data-ms="Servis dan harga" data-en="Services and prices" data-zh="服务与价格"></h2>
+      <p data-ms="Harga bermula. Harga sebenar ikut model kereta, kami sebut harga sebelum mula kerja." data-en="Starting prices. The final price depends on your car, and we always quote before we start." data-zh="以下为起价，实际价格视车型而定，施工前一定先报价。"></p>
     </div>
+    <div class="svc-list" id="svcGrid"></div>
+    <p class="note" data-ms="* Harga contoh sahaja. Bengkel anda boleh letak harga sendiri." data-en="* Sample prices only. Your workshop sets its own prices." data-zh="* 价格仅为示例，可改成您店的价格。"></p>
   </div>
 </section>
 
-<section class="why" id="kenapa" style="padding-top:20px">
+<section class="why" id="kenapa">
   <div class="wrap">
     <div>
-      <div class="sec-h" style="margin-bottom:26px"><h2 data-ms="Tiada kejutan bila bayar bil" data-en="No surprises on your bill" data-zh="结账没有惊吓"></h2></div>
+      <div class="sec-h reveal" style="margin-bottom:26px"><h2 data-ms="Tiada kejutan bila bayar bil" data-en="No surprises on your bill" data-zh="结账没有惊吓"></h2></div>
       <div class="why-list">
-        <div class="why-item"><b>10+</b><span data-ms="Tahun pengalaman" data-en="Years of experience" data-zh="年经验"></span><p data-ms="Mekanik berpengalaman untuk kereta tempatan dan import." data-en="Experienced mechanics for local and imported cars." data-zh="本地车与进口车都熟悉的老师傅。"></p></div>
+        <div class="why-item"><b><span class="count" data-to="10">10</span>+</b><span data-ms="Tahun pengalaman" data-en="Years of experience" data-zh="年经验"></span><p data-ms="Mekanik berpengalaman untuk kereta tempatan dan import." data-en="Experienced mechanics for local and imported cars." data-zh="本地车与进口车都熟悉的老师傅。"></p></div>
         <div class="why-item"><b>RM</b><span data-ms="Harga telus" data-en="Transparent pricing" data-zh="价格透明"></span><p data-ms="Kami tunjuk part lama dan sebut harga sebelum tukar." data-en="We show you the old part and quote before replacing it." data-zh="更换前先给您看旧零件并报价。"></p></div>
         <div class="why-item"><b data-ms="1 jam" data-en="1 hr" data-zh="1 小时"></b><span data-ms="Servis ekspres" data-en="Express service" data-zh="快速保养"></span><p data-ms="Tukar minyak hitam biasa siap dalam sejam." data-en="A standard oil change is done in about an hour." data-zh="一般换机油约一小时完成。"></p></div>
         <div class="why-item"><b>✓</b><span data-ms="Waranti kerja" data-en="Work warranty" data-zh="施工保修"></span><p data-ms="Kerja kami dijamin. Datang balik jika ada masalah." data-en="Our work is guaranteed. Come back if anything is wrong." data-zh="施工有保障，有问题随时回来。"></p></div>
       </div>
     </div>
-    <div class="why-img"><img src="img/mechanic-customer.jpg?v=20261208b" alt="Mechanic explaining a repair to a customer" loading="lazy" width="1000" height="1339"></div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-h"><h2 data-ms="Bengkel kami" data-en="Inside our workshop" data-zh="店内环境"></h2></div>
-    <div class="gallery">
-      <figure><img src="img/gallery-workshop.jpg?v=20261208b" alt="Workshop bays" loading="lazy"><figcaption data-ms="4 lif kereta" data-en="4 car lifts" data-zh="4 个升降台"></figcaption></figure>
-      <figure><img src="img/gallery-diagnosis.jpg?v=20261208b" alt="Diagnostic scanner" loading="lazy"><figcaption data-ms="Scanner diagnosis" data-en="Diagnostic scanner" data-zh="电脑检测仪"></figcaption></figure>
-      <figure><img src="img/gallery-parts.jpg?v=20261208b" alt="Parts and oils" loading="lazy"><figcaption data-ms="Part berkualiti" data-en="Quality parts" data-zh="优质零件"></figcaption></figure>
-      <figure><img src="img/gallery-handover.jpg?v=20261208b" alt="Car handover" loading="lazy"><figcaption data-ms="Siap untuk diambil" data-en="Ready for collection" data-zh="完工交车"></figcaption></figure>
+    <div class="why-art">
+      <div class="why-img"><img id="whyImg" src="img/mechanic-customer.jpg?v=20261208b" alt="Mechanic explaining a repair to a customer" loading="lazy" width="1000" height="1339"></div>
+      <div class="gauge" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <path d="M40 150A75 75 0 1 1 160 150" fill="none" stroke="#2f3a4c" stroke-width="10" stroke-linecap="round"/>
+          <path id="gArc" d="M40 150A75 75 0 1 1 160 150" fill="none" stroke="#f6c02c" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+          <path d="M135 52A75 75 0 0 1 160 150" fill="none" stroke="#c2412d" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+          <g id="needle" style="transform-origin:100px 100px;transform:rotate(-135deg)"><path d="M97 100L100 36L103 100Z" fill="#fff"/></g>
+          <circle cx="100" cy="100" r="9" fill="#f6c02c"/>
+        </svg>
+        <div class="lbl"><span id="gNum">0</span><small>×1000 rpm</small></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-h"><h2 data-ms="Tempah dalam 3 langkah" data-en="Book in 3 steps" data-zh="三步预约"></h2></div>
+<section class="tour" id="tour">
+  <div class="tour-wrap" id="tourWrap">
+    <div class="wrap sec-h"><h2 data-ms="Lawatan bengkel kami" data-en="A walk through our workshop" data-zh="带您参观修车厂"></h2><p data-ms="Bersih, kemas dan lengkap." data-en="Clean, organised and fully equipped." data-zh="干净整洁，设备齐全。"></p></div>
+    <div class="tour-track" id="tourTrack">
+      <figure class="tall"><img src="img/gallery-workshop.jpg?v=20261208b" alt="Workshop bays" loading="lazy" width="1000" height="1339"><figcaption data-ms="4 lif kereta" data-en="4 car lifts" data-zh="4 个升降台"></figcaption></figure>
+      <figure><img src="img/gallery-diagnosis.jpg?v=20261208b" alt="Diagnostic scanner" loading="lazy" width="1000" height="747"><figcaption data-ms="Scanner diagnosis" data-en="Diagnostic scanner" data-zh="电脑检测仪"></figcaption></figure>
+      <figure><img src="img/gallery-parts.jpg?v=20261208b" alt="Parts and oils" loading="lazy" width="1000" height="747"><figcaption data-ms="Part dan minyak berkualiti" data-en="Quality parts and oils" data-zh="优质零件与机油"></figcaption></figure>
+      <figure><img src="img/svc-brakes.jpg?v=20261208b" alt="Brake service" loading="lazy" width="1000" height="747"><figcaption data-ms="Servis brek" data-en="Brake service" data-zh="刹车保养"></figcaption></figure>
+      <figure><img src="img/gallery-handover.jpg?v=20261208b" alt="Car handover" loading="lazy" width="1000" height="747"><figcaption data-ms="Siap untuk diambil" data-en="Ready for collection" data-zh="完工交车"></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="steps-sec" id="stepsSec">
+  <div class="wrap" style="width:min(1160px,100% - 40px)">
+    <div class="sec-h" style="margin-bottom:10px"><h2 data-ms="Tempah dalam 3 langkah" data-en="Book in 3 steps" data-zh="三步预约"></h2></div>
+    <div class="road" aria-hidden="true">
+      <svg viewBox="0 0 1000 60" preserveAspectRatio="none"><line x1="0" y1="30" x2="1000" y2="30" stroke="#cfd3cb" stroke-width="22" stroke-linecap="round"/><line x1="0" y1="30" x2="1000" y2="30" stroke="#fff" stroke-width="2.5" stroke-dasharray="18 16"/><line id="roadDone" x1="0" y1="30" x2="1000" y2="30" stroke="#f6c02c" stroke-width="5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+      <svg class="car" id="car" viewBox="0 0 64 34"><path d="M6 22c0-4 3-6 7-7l7-7c2-2 4-3 7-3h12c3 0 5 1 7 3l6 7c5 1 8 3 8 7v3c0 2-1 3-3 3H9c-2 0-3-1-3-3z" fill="#1d3f7a"/><path d="M22 14l5-5h9v5zM39 14V9h3l5 5z" fill="#cfe0ff"/><circle cx="17" cy="27" r="5.5" fill="#18202c"/><circle cx="17" cy="27" r="2" fill="#f6c02c"/><circle cx="48" cy="27" r="5.5" fill="#18202c"/><circle cx="48" cy="27" r="2" fill="#f6c02c"/></svg>
+    </div>
     <div class="steps">
-      <div class="step"><h3 data-ms="WhatsApp kami" data-en="WhatsApp us" data-zh="WhatsApp 我们"></h3><p data-ms="Beritahu model kereta dan masalah. Hantar gambar jika ada." data-en="Tell us your car model and the problem. Send a photo if you can." data-zh="告诉我们车型和问题，可附上照片。"></p></div>
-      <div class="step"><h3 data-ms="Dapat sebut harga" data-en="Get a quote" data-zh="获得报价"></h3><p data-ms="Kami bagi anggaran harga dan slot masa yang sesuai." data-en="We send an estimated price and a time slot that suits you." data-zh="我们给您预估价格和合适时段。"></p></div>
-      <div class="step"><h3 data-ms="Hantar dan ambil" data-en="Drop off and collect" data-zh="送车取车"></h3><p data-ms="Kami update melalui WhatsApp sampai kereta siap." data-en="We update you on WhatsApp until your car is ready." data-zh="WhatsApp 随时更新进度直到完工。"></p></div>
+      <div class="step"><div class="n">1</div><h3 data-ms="WhatsApp kami" data-en="WhatsApp us" data-zh="WhatsApp 我们"></h3><p data-ms="Beritahu model kereta dan masalah. Hantar gambar jika ada." data-en="Tell us your car model and the problem. Send a photo if you can." data-zh="告诉我们车型和问题，可附上照片。"></p></div>
+      <div class="step"><div class="n">2</div><h3 data-ms="Dapat sebut harga" data-en="Get a quote" data-zh="获得报价"></h3><p data-ms="Kami bagi anggaran harga dan slot masa yang sesuai." data-en="We send an estimated price and a time slot that suits you." data-zh="我们给您预估价格和合适时段。"></p></div>
+      <div class="step"><div class="n">3</div><h3 data-ms="Hantar dan ambil" data-en="Drop off and collect" data-zh="送车取车"></h3><p data-ms="Kami update melalui WhatsApp sampai kereta siap." data-en="We update you on WhatsApp until your car is ready." data-zh="WhatsApp 随时更新进度直到完工。"></p></div>
     </div>
   </div>
 </section>
 
+<svg class="wave" id="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path id="wavePath" d="M0 45H1440V90H0Z"/></svg>
 <section class="book" id="tempah">
   <div class="wrap">
-    <div>
+    <div class="reveal">
       <h2 data-ms="Tempah slot dalam 30 saat" data-en="Book a slot in 30 seconds" data-zh="30 秒预约时段"></h2>
       <p class="lead" data-ms="Isi borang, tekan butang, dan mesej terus masuk WhatsApp bengkel. Tiada app, tiada daftar akaun." data-en="Fill in the form, tap the button, and the message goes straight to the workshop's WhatsApp. No app, no sign-up." data-zh="填表后按一下，信息直接发到修车厂 WhatsApp。无需下载、无需注册。"></p>
       <ul class="checks">
@@ -318,7 +374,7 @@ footer a{color:#fff}
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ms="Boleh tukar atau batal slot" data-en="Change or cancel anytime" data-zh="可随时更改或取消"></span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ms="Tiada caj tempahan" data-en="No booking fee" data-zh="不收预约费"></span></li>
       </ul>
-      <div class="book-photo"><img src="img/booking-whatsapp.jpg?v=20261208b" alt="Booking on WhatsApp" loading="lazy" width="1000" height="747"></div>
+      <div class="book-photo" id="bookPh"><img src="img/booking-whatsapp.jpg?v=20261208b" alt="Booking on WhatsApp" loading="lazy" width="1000" height="747"></div>
     </div>
     <form id="bookForm">
       <div><label for="fName" data-ms="Nama" data-en="Name" data-zh="姓名"></label><input id="fName" required autocomplete="name"></div>
@@ -333,7 +389,7 @@ footer a{color:#fff}
 
 <section>
   <div class="wrap">
-    <div class="sec-h">
+    <div class="sec-h reveal">
       <h2><span data-ms="Apa kata pelanggan" data-en="What customers say" data-zh="顾客怎么说"></span><span class="sample-tag" data-ms="Contoh" data-en="Sample" data-zh="示例"></span></h2>
       <p data-ms="Di website sebenar, kami letak ulasan Google asli bengkel anda di sini." data-en="On your real website, your workshop's real Google reviews go here." data-zh="正式网站会放上您店真实的 Google 评价。"></p>
     </div>
@@ -348,7 +404,7 @@ footer a{color:#fff}
 <section class="loc" id="lokasi" style="padding-top:0">
   <div class="wrap">
     <div>
-      <div class="sec-h" style="margin-bottom:24px"><h2 data-ms="Mudah dicari di Cheras" data-en="Easy to find in Cheras" data-zh="Cheras 好找好停车"></h2></div>
+      <div class="sec-h reveal" style="margin-bottom:24px"><h2 data-ms="Mudah dicari di Cheras" data-en="Easy to find in Cheras" data-zh="Cheras 好找好停车"></h2></div>
       <div class="info">
         <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b data-ms="Alamat" data-en="Address" data-zh="地址"></b><span>No. XX, Jalan Contoh, Taman Contoh, 56000 Cheras, Kuala Lumpur</span></div></div>
         <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b data-ms="Telefon / WhatsApp" data-en="Phone / WhatsApp" data-zh="电话 / WhatsApp"></b><span>01X-XXX XXXX</span></div></div>
@@ -362,13 +418,22 @@ footer a{color:#fff}
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="sec-h"><h2 data-ms="Soalan lazim" data-en="Common questions" data-zh="常见问题"></h2></div>
+    <div class="sec-h reveal"><h2 data-ms="Soalan lazim" data-en="Common questions" data-zh="常见问题"></h2></div>
     <div class="faq">
       <details><summary data-ms="Perlu tempah dulu atau boleh walk-in?" data-en="Do I need to book, or can I walk in?" data-zh="需要预约吗？可以直接来吗？"></summary><p data-ms="Boleh walk-in, tapi tempah dulu melalui WhatsApp supaya tak perlu tunggu." data-en="Walk-ins are welcome, but booking on WhatsApp first means no waiting." data-zh="欢迎直接来，但先 WhatsApp 预约就不用等。"></p></details>
       <details><summary data-ms="Boleh servis kereta yang masih dalam waranti?" data-en="Do you service cars still under warranty?" data-zh="保修期内的车可以来保养吗？"></summary><p data-ms="Ya. Kami guna minyak dan part ikut spesifikasi pengeluar dan beri resit lengkap." data-en="Yes. We use oil and parts to the manufacturer's spec and give a full receipt." data-zh="可以。我们使用原厂规格机油零件，并提供完整收据。"></p></details>
       <details><summary data-ms="Boleh bayar guna e-wallet?" data-en="Can I pay by e-wallet?" data-zh="可以用电子钱包付款吗？"></summary><p data-ms="Boleh. Tunai, kad, DuitNow QR, Touch 'n Go dan GrabPay." data-en="Yes. Cash, card, DuitNow QR, Touch 'n Go and GrabPay." data-zh="可以。现金、刷卡、DuitNow QR、Touch 'n Go 及 GrabPay。"></p></details>
       <details><summary data-ms="Berapa lama servis biasa?" data-en="How long does a normal service take?" data-zh="一般保养要多久？"></summary><p data-ms="Tukar minyak hitam biasa lebih kurang 1 jam. Untuk kerja besar kami beritahu anggaran masa dulu." data-en="A standard oil change takes about 1 hour. For bigger jobs we tell you the estimated time first." data-zh="一般换机油约 1 小时，大工程会先告知预计时间。"></p></details>
     </div>
+  </div>
+</section>
+
+<section class="final" id="final">
+  <canvas id="sparks2" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 class="kt" id="finalH" data-ms="Kereta anda, kami jaga." data-en="Your car, in good hands." data-zh="您的车，交给我们。"></h2>
+    <p data-ms="Tempah slot hari ini. Kami balas cepat." data-en="Book your slot today. We reply fast." data-zh="今天就预约，我们很快回复。"></p>
+    <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><span data-ms="Tempah di WhatsApp" data-en="Book on WhatsApp" data-zh="WhatsApp 预约"></span></a>
   </div>
 </section>
 
@@ -387,69 +452,9 @@ footer a{color:#fff}
   <a class="wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 
-<script>
-/* DEMO: all WhatsApp buttons go to Midzone Lifestyle (Sam). For a client, change WA_NUMBER. */
-const WA_NUMBER = "60146551155";
-const WA_PREFIX = "[DEMO BENGKEL] ";
-const SVC_IMG = ["oil", "brakes", "aircond", "tyres", "battery", "diagnosis", "gearbox", "suspension"];
-const SERVICES = [
-  {ms:["Tukar minyak hitam","Minyak enjin, penapis minyak dan pemeriksaan 20 perkara."], en:["Oil change","Engine oil, oil filter and a 20-point check."], zh:["更换机油","机油、机油滤芯及 20 项检查。"], p:"RM99"},
-  {ms:["Brek","Tukar pad brek, skim disc dan minyak brek."], en:["Brakes","Brake pads, disc skimming and brake fluid."], zh:["刹车","换刹车片、磨刹车碟及刹车油。"], p:"RM120"},
-  {ms:["Aircond kereta","Gas aircond, cuci cooling coil dan servis kompresor."], en:["Car aircond","Gas top-up, cooling coil cleaning and compressor service."], zh:["汽车冷气","加冷气、洗冷气格及压缩机维修。"], p:"RM80"},
-  {ms:["Tayar dan alignment","Tukar tayar, balancing dan alignment."], en:["Tyres and alignment","New tyres, balancing and alignment."], zh:["轮胎与定位","换轮胎、平衡及四轮定位。"], p:"RM40"},
-  {ms:["Bateri","Uji dan tukar bateri, servis di tempat."], en:["Battery","Battery test and replacement, on-site service."], zh:["电池","电池检测与更换，可上门。"], p:"RM180"},
-  {ms:["Diagnosis enjin","Scan komputer untuk lampu check engine."], en:["Engine diagnosis","Computer scan for the check-engine light."], zh:["引擎检测","电脑扫描检查引擎灯故障。"], p:"RM50"},
-  {ms:["Gearbox dan clutch","Minyak gear, servis auto dan manual."], en:["Gearbox and clutch","Gear oil, auto and manual servicing."], zh:["变速箱与离合器","变速箱油，自动与手动保养。"], p:"RM150"},
-  {ms:["Suspension dan absorber","Tukar absorber, bush dan link."], en:["Suspension and absorbers","Absorbers, bushes and links."], zh:["避震与底盘","更换避震器、胶套及连杆。"], p:"RM200"}
-];
-const HOURS = [ // 0=Sun
-  {d:{ms:"Ahad",en:"Sunday",zh:"星期日"},h:null},
-  {d:{ms:"Isnin",en:"Monday",zh:"星期一"},h:[9,18]},
-  {d:{ms:"Selasa",en:"Tuesday",zh:"星期二"},h:[9,18]},
-  {d:{ms:"Rabu",en:"Wednesday",zh:"星期三"},h:[9,18]},
-  {d:{ms:"Khamis",en:"Thursday",zh:"星期四"},h:[9,18]},
-  {d:{ms:"Jumaat",en:"Friday",zh:"星期五"},h:[9,18]},
-  {d:{ms:"Sabtu",en:"Saturday",zh:"星期六"},h:[9,15]}
-];
-const T = {
-  closed:{ms:"Tutup",en:"Closed",zh:"休息"},
-  openNow:{ms:"Buka sekarang",en:"Open now",zh:"营业中"},
-  closedNow:{ms:"Tutup sekarang",en:"Closed now",zh:"已打烊"},
-  from:{ms:"dari",en:"from",zh:"起"},
-  waHello:{ms:"Hi, saya nak tanya pasal servis kereta.",en:"Hi, I'd like to ask about car service.",zh:"你好，我想询问汽车保养。"},
-  bk:{ms:["Tempahan Servis","Nama","Kereta","Servis","Tarikh","Nota"],en:["Service Booking","Name","Car","Service","Date","Notes"],zh:["保养预约","姓名","车型","服务","日期","备注"]}
-};
-let lang = "en";
-try { lang = localStorage.getItem("demoLang2") || ((navigator.language || "").startsWith("zh") ? "zh" : (navigator.language || "").startsWith("ms") ? "ms" : "en"); } catch (e) {}
-if (!["en", "ms", "zh"].includes(lang)) lang = "en";
-const fmt = n => (n < 10 ? "0" : "") + n + ":00";
-function nowKL() { const d = new Date(Date.now() + (new Date().getTimezoneOffset() + 480) * 60000); return { day: d.getDay(), hour: d.getHours() + d.getMinutes() / 60 }; }
-
-function render() {
-  document.documentElement.lang = lang === "zh" ? "zh" : lang;
-  document.querySelectorAll("[data-" + lang + "]").forEach(el => el.innerHTML = el.getAttribute("data-" + lang));
-  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
-  document.getElementById("svcGrid").innerHTML = SERVICES.map((s, i) => `<div class="svc"><div class="ph"><img src="img/svc-${SVC_IMG[i]}.jpg?v=20261208b" alt="" loading="lazy" width="1000" height="747"></div>
-    <div><h3>${s[lang][0]}</h3><p>${s[lang][1]}</p></div><div class="price"><small>${T.from[lang]}</small>${s.p}</div></div>`).join("");
-  document.getElementById("fSvc").innerHTML = SERVICES.map(s => `<option>${s[lang][0]}</option>`).join("");
-  const { day, hour } = nowKL();
-  document.getElementById("hours").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => { const r = HOURS[i];
-    return `<li class="${i === day ? "today" : ""}"><span>${r.d[lang]}</span><span>${r.h ? fmt(r.h[0]) + " – " + fmt(r.h[1]) : T.closed[lang]}</span></li>`; }).join("");
-  const h = HOURS[day].h, open = h && hour >= h[0] && hour < h[1], on = document.getElementById("openNow");
-  on.className = "open-now " + (open ? "yes" : "no"); on.querySelector("span").textContent = open ? T.openNow[lang] : T.closedNow[lang];
-  const hello = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(WA_PREFIX + T.waHello[lang]);
-  document.querySelectorAll(".wa-link").forEach(a => a.href = hello);
-}
-document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem("demoLang2", lang); } catch (e) {} render(); });
-document.getElementById("fDate").min = new Date().toISOString().slice(0, 10);
-document.getElementById("bookForm").addEventListener("submit", e => {
-  e.preventDefault(); const L = T.bk[lang], v = id => document.getElementById(id).value.trim();
-  const msg = `${WA_PREFIX}${L[0]}\n${L[1]}: ${v("fName")}\n${L[2]}: ${v("fCar")}\n${L[3]}: ${v("fSvc")}\n${L[4]}: ${v("fDate")}` + (v("fNote") ? `\n${L[5]}: ${v("fNote")}` : "");
-  window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
-});
-document.getElementById("yr").textContent = new Date().getFullYear();
-render();
-</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="bengkel.js?v=1"></script>
 <script>
 /* Midzone demo personaliser settings: open with ?d=<demo code> to show one prospect's details (see personalize.js) */
 window.MZ_DEMO = {
@@ -460,9 +465,10 @@ window.MZ_DEMO = {
   logoTextStyle: "max-width:min(46vw,380px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden",
   address: ".loc .info-row:nth-of-type(1) span",
   phone: ".loc .info-row:nth-of-type(2) span",
+  barFixed: true,
   langButtons: '.lang button[data-l="{l}"]'
 };
 </script>
-<script src="personalize.js?v=3"></script>
+<script src="personalize.js?v=5"></script>
 </body>
 </html>

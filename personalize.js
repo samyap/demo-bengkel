@@ -12,7 +12,7 @@
     '.mz-wm b{transform:rotate(-18deg);font:800 28px/1 Arial,Helvetica,sans-serif;letter-spacing:.18em;color:rgba(255,255,255,.88);text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.75);padding:.18em .35em .14em;border-radius:.2em;white-space:nowrap}' +
     '.mz-bar{background:#111827;color:#fff;font:500 13.5px/1.45 Inter,Arial,sans-serif;text-align:center;padding:9px 14px;position:relative;z-index:60}' +
     '.mz-bar b{color:#fcd34d}.mz-bar a{color:#fff;font-weight:700;text-decoration:underline;white-space:nowrap;margin-left:6px}' +
-    '@media(max-width:700px){.mz-bar{font-size:12px;padding:7px 10px}}.mz-name{font-weight:800;white-space:nowrap}.mz-logo{max-height:58px;width:auto;object-fit:contain}';
+    '@media(max-width:700px){.mz-bar{font-size:12px;padding:7px 10px}.mz-bar .long{display:none}}.mz-bar.fixed{position:fixed;top:0;left:0;right:0;z-index:80}.mz-name{font-weight:800;white-space:nowrap}.mz-logo{max-height:58px;width:auto;object-fit:contain}';
   document.head.appendChild(css);
   var done = function () { root.classList.remove('mz-wait'); };
   setTimeout(done, 3500);
@@ -35,9 +35,13 @@
   }
 
   function bar(html) {
-    var el = document.createElement('div'); el.className = 'mz-bar'; el.innerHTML = html;
+    var el = document.createElement('div'); el.className = 'mz-bar' + (C.barFixed ? ' fixed' : ''); el.innerHTML = html;
     var at = C.barBefore ? document.querySelector(C.barBefore) : null;
     (at ? at.parentNode : document.body).insertBefore(el, at || document.body.firstChild);
+    if (C.barFixed) { // sites with a fixed header: tell the page how tall the bar is (CSS var --mzbar)
+      var setH = function () { root.style.setProperty('--mzbar', el.offsetHeight + 'px'); if (window.ScrollTrigger) window.ScrollTrigger.refresh(); };
+      setH(); window.addEventListener('resize', setH);
+    }
     if (C.hideBar) document.querySelectorAll(C.hideBar).forEach(function (x) { x.style.display = 'none'; });
   }
   function expired(unreachable) {
@@ -102,7 +106,7 @@
 
     // 5. Top bar
     var rating = D.rating && D.reviews >= 5 ? ' · ' + D.rating + '★ (' + D.reviews + ' Google reviews)' : '';
-    bar('Sample website for <b>' + esc(name) + '</b>' + esc(rating) + ' by Midzone Lifestyle. Photos &amp; prices are samples. ' +
+    bar('Sample website for <b>' + esc(name) + '</b><span class="long">' + esc(rating) + ' by Midzone Lifestyle. Photos &amp; prices are samples.</span> ' +
       '<a target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(tag + 'Hi Sam, I saw the sample website. I am interested.') + '">I want this →</a>');
 
     // 6. "SAMPLE" on every photo (also photos added later, e.g. after a language switch)
