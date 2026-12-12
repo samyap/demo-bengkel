@@ -20,10 +20,19 @@
   var cacheKey = 'mzdemo:' + code, data = null;
   try { data = JSON.parse(sessionStorage.getItem(cacheKey) || 'null'); } catch (e) {}
   if (data) ready(data);
-  else fetch(C.api + '?s=' + encodeURIComponent(code) + (me ? '&me=1' : ''), { cache: 'no-store' })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (j) { if (j && j.name) { try { sessionStorage.setItem(cacheKey, JSON.stringify(j)); } catch (e) {} ready(j); } else expired(); })
-    .catch(function () { expired(); });
+  else load([].concat(C.api), 0);
+  // try each address in turn (short-link host first, then the back office), stop at the first that answers
+  function load(apis, i) {
+    if (i >= apis.length) return expired(true);
+    fetch(apis[i] + '?s=' + encodeURIComponent(code) + (me ? '&me=1' : ''), { cache: 'no-store' })
+      .then(function (r) { if (r.status === 404) return { gone: true }; return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (j && j.name) { try { sessionStorage.setItem(cacheKey, JSON.stringify(j)); } catch (e) {} ready(j); }
+        else if (j && j.gone) expired(false);
+        else load(apis, i + 1);
+      })
+      .catch(function () { load(apis, i + 1); });
+  }
 
   function bar(html) {
     var el = document.createElement('div'); el.className = 'mz-bar'; el.innerHTML = html;
@@ -31,8 +40,9 @@
     (at ? at.parentNode : document.body).insertBefore(el, at || document.body.firstChild);
     if (C.hideBar) document.querySelectorAll(C.hideBar).forEach(function (x) { x.style.display = 'none'; });
   }
-  function expired() {
-    bar('This sample link has expired. You are viewing Midzone Lifestyle\'s standard demo. <a target="_blank" rel="noopener" href="https://wa.me/60146551155">WhatsApp Sam</a>');
+  function expired(unreachable) {
+    if (unreachable && me) console.warn('Midzone demo: could not reach the demo details service. Check the go.midzone.lifestyle domain or the Access bypass for api/public.');
+    bar((unreachable && me ? 'Preview for Sam: the demo details service could not be reached, so the standard demo is shown. ' : 'This sample link has expired. You are viewing Midzone Lifestyle\'s standard demo. ') + '<a target="_blank" rel="noopener" href="https://wa.me/60146551155">WhatsApp Sam</a>');
     done();
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -61,14 +71,13 @@
     }
     if (pairs.length) { walk(document.body); document.title = swap(document.title); }
 
-    // 2. Logo: their logo if we have one, otherwise their name as text
+    // 2. Logo: their business name, written as the logo
     (C.logoImgs ? document.querySelectorAll(C.logoImgs) : []).forEach(function (img) {
-      if (D.logo) { img.src = D.logo; img.removeAttribute('srcset'); img.classList.add('mz-logo'); img.alt = name; img.setAttribute('data-mz-nowm', ''); }
-      else { var s = document.createElement('span'); s.className = 'mz-name ' + (C.logoTextClass || ''); s.textContent = name; s.style.cssText = C.logoTextStyle || ''; img.replaceWith(s); }
+      var s = document.createElement('span'); s.className = 'mz-name ' + (C.logoTextClass || ''); s.textContent = name; s.style.cssText = C.logoTextStyle || ''; img.replaceWith(s);
     });
     (C.logoText ? document.querySelectorAll(C.logoText) : []).forEach(function (el) {
       if (C.logoTextStyle) el.style.cssText += ';' + C.logoTextStyle;
-      el.innerHTML = (D.logo ? '<img src="' + esc(D.logo) + '" alt="" data-mz-nowm style="height:34px;width:auto;vertical-align:middle;margin-right:8px;border-radius:6px">' : '') + esc(name) + (area ? '<small>' + esc(area) + '</small>' : '');
+      el.innerHTML = esc(name) + (area ? '<small>' + esc(area) + '</small>' : '');
     });
     // 3. Address, phone, map
     var q = encodeURIComponent(name + ' ' + (D.address || area));

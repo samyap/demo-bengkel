@@ -524,7 +524,7 @@ document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el));
 <script>
 /* Midzone demo personaliser settings: open with ?d=<demo code> to show one prospect's details (see personalize.js) */
 window.MZ_DEMO = {
-  api: "https://midzone-backoffice.pages.dev/api/public/demo",
+  api: ["https://go.midzone.lifestyle/api/public/demo", "https://midzone-backoffice.pages.dev/api/public/demo"],
   brands: ["Sample Service Centre"],
   areaWords: ["Cheras"],
   logoText: "header .logo > span:not(.mark)",
@@ -536,6 +536,6 @@ window.MZ_DEMO = {
   langButtons: '.lang button[data-l="{l}"]'
 };
 </script>
-<script src="personalize.js?v=1"></script>
+<script src="personalize.js?v=2"></script>
 </body>
 </html>
