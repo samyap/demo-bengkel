@@ -55,6 +55,8 @@
   function ready(D) {
     var name = D.name, area = D.area || '', wa = D.wa || '60146551155';
     var L = { EN: 'en', BM: 'ms', CN: 'zh' }[D.lang] || 'en';
+    // 0. Their language first (a language switch re-renders the page text)
+    if (C.langButtons) { var lb = document.querySelector(C.langButtons.replace('{l}', L)); if (lb) lb.click(); }
     // 1. Words: brand names -> their name, sample area -> their area (text, alt/title/aria-label and data-* language texts)
     var pairs = [];
     var wb = function (b) { return (/^\w/.test(b) ? '\\b' : '') + reEsc(b) + (/\w$/.test(b) ? '\\b' : ''); }; // \b only next to letters/digits (not next to Chinese)
@@ -74,7 +76,11 @@
         });
       });
     }
-    if (pairs.length) { walk(document.body); document.title = swap(document.title); }
+    if (pairs.length) {
+      document.title = swap(document.title);
+      if (window.MZ_I18N && window.MZ_I18N.refresh && !window.MZ_I18N.render) { window.MZ_SWAP = swap; window.MZ_I18N.refresh(); } // dictionary-translated pages swap as they translate
+      else walk(document.body);
+    }
 
     // 2. Logo: their business name, written as the logo
     (C.logoImgs ? document.querySelectorAll(C.logoImgs) : []).forEach(function (img) {
@@ -82,7 +88,7 @@
     });
     (C.logoText ? document.querySelectorAll(C.logoText) : []).forEach(function (el) {
       if (C.logoTextStyle) el.style.cssText += ';' + C.logoTextStyle;
-      el.innerHTML = esc(name) + (area ? '<small>' + esc(area) + '</small>' : '');
+      el.innerHTML = esc(name) + (area && name.toLowerCase().indexOf(area.toLowerCase()) < 0 ? '<small>' + esc(area) + '</small>' : '');
     });
     // 3. Address, phone, map
     var q = encodeURIComponent(name + ' ' + (D.address || area));
@@ -134,12 +140,12 @@
       (C.bgPhotos ? document.querySelectorAll(C.bgPhotos) : []).forEach(function (el) { addWm(el); });
     }
     markAll(document);
-    new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.nodeName === 'IMG') markImg(n); else { markAll(n); if (pairs.length) walk(n); } } }); }); })
+    new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.nodeName === 'IMG') markImg(n); else { markAll(n); if (pairs.length && !window.MZ_SWAP) walk(n); } } }); }); })
       .observe(document.body, { childList: true, subtree: true });
 
     // 7. Language of the prospect (sites with a language switch)
-    if (C.langButtons) { var b = document.querySelector(C.langButtons.replace('{l}', L)); if (b) b.click(); }
 
+    if (C.onReady) try { C.onReady(D, swap); } catch (e) {}
     if (window.ScrollTrigger) setTimeout(function () { window.ScrollTrigger.refresh(); }, 300);
     done();
   }
