@@ -57,8 +57,9 @@
     var L = { EN: 'en', BM: 'ms', CN: 'zh' }[D.lang] || 'en';
     // 1. Words: brand names -> their name, sample area -> their area (text, alt/title/aria-label and data-* language texts)
     var pairs = [];
-    (C.brands || []).slice().sort(function (a, b) { return b.length - a.length; }).forEach(function (b) { pairs.push([new RegExp('\\b' + reEsc(b) + '\\b', 'g'), name]); });
-    if (area) (C.areaWords || []).forEach(function (w) { pairs.push([new RegExp('\\b' + reEsc(w) + '\\b', 'g'), area]); });
+    var wb = function (b) { return (/^\w/.test(b) ? '\\b' : '') + reEsc(b) + (/\w$/.test(b) ? '\\b' : ''); }; // \b only next to letters/digits (not next to Chinese)
+    (C.brands || []).slice().sort(function (a, b) { return b.length - a.length; }).forEach(function (b) { pairs.push([new RegExp(wb(b), 'g'), name]); });
+    if (area) (C.areaWords || []).forEach(function (w) { pairs.push([new RegExp(wb(w), 'g'), area]); });
     // split on the replacement first, so running twice never doubles it ("Taman Cheras Jaya" stays as is)
     var rep1 = function (s, re, to) { return s.split(to).map(function (x) { return x.replace(re, to); }).join(to); };
     var swap = function (s) { pairs.forEach(function (p) { s = rep1(s, p[0], p[1]); }); return s; };
