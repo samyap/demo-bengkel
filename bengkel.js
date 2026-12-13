@@ -1,6 +1,6 @@
 /* Workshop demo: content, languages, booking and scroll effects (GSAP + ScrollTrigger in /vendor).
-   Effects: sparks (particles), kinetic headlines, photo mask reveal, pinned hero that zooms into the photo and
-   pulls down a roller shutter (mask transition), pop-in price tags, rev counter scrubbed by scroll, parallax,
+   Effects: kinetic headlines, photo mask reveal, pinned hero that zooms into the photo and
+   pulls down a roller shutter (mask transition), rising service cards, count-up scrubbed by scroll, parallax,
    a horizontal workshop tour, a pinned road where a car drives through the 3 steps, a liquid edge that sloshes
    (shape morph) and text reveals. "Reduce motion" or no GSAP: a normal page. */
 const WA_NUMBER = "60146551155";
@@ -51,8 +51,8 @@ function render() {
   document.documentElement.lang = lang === "zh" ? "zh" : lang;
   $$("[data-" + lang + "]").forEach(el => el.innerHTML = el.getAttribute("data-" + lang));
   $$(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
-  $("#svcGrid").innerHTML = SERVICES.map((s, i) => `<div class="svc"><div class="ph"><img src="img/svc-${SVC_IMG[i]}.jpg?v=20261208b" alt="" width="1000" height="747"></div>
-    <div><h3>${s[lang][0]}</h3><p>${s[lang][1]}</p></div><div class="price"><small>${T.from[lang]}</small>${s.p}</div></div>`).join("");
+  $("#svcGrid").innerHTML = SERVICES.map((s, i) => `<article class="svc"><div class="ph"><img src="img/svc-${SVC_IMG[i]}.jpg?v=20261208b" alt="${s[lang][0]}" loading="lazy" width="1000" height="747"><div class="price"><small>${T.from[lang]}</small>${s.p}</div></div>
+    <div class="body"><span class="num">${String(i + 1).padStart(2, "0")}</span><h3>${s[lang][0]}</h3><p>${s[lang][1]}</p></div></article>`).join("");
   $("#fSvc").innerHTML = SERVICES.map(s => `<option>${s[lang][0]}</option>`).join("");
   const { day, hour } = nowKL();
   $("#hours").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => { const r = HOURS[i];
@@ -62,29 +62,6 @@ function render() {
   const hello = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(WA_PREFIX + T.waHello[lang]);
   $$(".wa-link").forEach(a => a.href = hello);
   $$(".kt").forEach(split);
-}
-
-// ---------- particles: welding / grinder sparks ----------
-function sparks(canvas, origin, rate) {
-  const g = canvas.getContext("2d"); let W = 0, H = 0, parts = [], running = false, acc = 0;
-  const resize = () => { const dpr = Math.min(2, devicePixelRatio || 1); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * dpr; canvas.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
-  resize(); addEventListener("resize", resize);
-  const emit = (n, spread) => { for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * (spread || 2.2), v = 3 + Math.random() * 6;
-    parts.push({ x: origin()[0] * W, y: origin()[1] * H, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, decay: .012 + Math.random() * .02 }); } };
-  function draw() {
-    g.clearRect(0, 0, W, H); g.globalCompositeOperation = "lighter";
-    acc += rate; while (acc >= 1) { emit(1); acc -= 1; }
-    for (const p of parts) {
-      p.vy += .18; p.vx *= .99; const ox = p.x, oy = p.y; p.x += p.vx; p.y += p.vy; p.life -= p.decay;
-      if (p.y > H - 4 && p.vy > 0) { p.vy *= -.35; p.vx *= .6; p.y = H - 4; }
-      g.strokeStyle = `rgba(255,${150 + 90 * p.life | 0},${60 * p.life | 0},${Math.max(0, p.life)})`; g.lineWidth = 1.6;
-      g.beginPath(); g.moveTo(ox - p.vx * 1.6, oy - p.vy * 1.6); g.lineTo(p.x, p.y); g.stroke();
-    }
-    parts = parts.filter(p => p.life > 0);
-    if (running) requestAnimationFrame(draw);
-  }
-  if (!reduce) new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !running) { running = true; requestAnimationFrame(draw); } else if (!v) running = false; }).observe(canvas);
-  return { burst(n) { if (!reduce) emit(n, 3.2); } };
 }
 
 // ---------- liquid edge: a wave that sloshes and settles as you scroll (shape morph) ----------
@@ -97,7 +74,7 @@ function wavePath(p, t) {
   return d + "V90Z";
 }
 
-let ctx = null, sp1 = null, sp2 = null;
+let ctx = null;
 const hb = () => $("header").getBoundingClientRect().bottom; // pinned sections sit just under the fixed header
 function initFX() {
   if (ctx) ctx.revert();
@@ -135,21 +112,19 @@ function initFX() {
       gsap.to("#heroImg", { yPercent: 12, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
     });
 
-    // price board: rows slide in, price tags pop in
-    gsap.from(".svc", { x: -40, opacity: 0, stagger: .06, duration: .7, ease: "power3.out", scrollTrigger: { trigger: "#svcGrid", start: "top 80%" } });
-    gsap.from(".svc .price", { scale: 0, rotate: -20, stagger: .06, duration: .6, ease: "back.out(2.4)", delay: .25, scrollTrigger: { trigger: "#svcGrid", start: "top 80%" } });
+    // price board: cards rise in, photos settle, price tags fade up
+    gsap.from(".board-h > *", { y: 30, opacity: 0, stagger: .1, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ".board-h", start: "top 85%" } });
+    gsap.from(".svc", { y: 50, opacity: 0, stagger: .07, duration: .9, ease: "power3.out", clearProps: "transform", scrollTrigger: { trigger: "#svcGrid", start: "top 82%" } });
+    gsap.from(".svc .ph img", { scale: 1.18, stagger: .07, duration: 1.4, ease: "expo.out", clearProps: "transform", scrollTrigger: { trigger: "#svcGrid", start: "top 82%" } });
+    gsap.from(".svc .price", { y: 14, opacity: 0, stagger: .07, duration: .6, ease: "power2.out", delay: .35, scrollTrigger: { trigger: "#svcGrid", start: "top 82%" } });
 
-    // why: rev counter needle + count-up, both scrubbed by scroll; photo parallax
+    // why: count-up scrubbed by scroll; photo parallax
     const g = { v: 0 };
-    gsap.to(g, { v: 1, ease: "none", scrollTrigger: { trigger: "#kenapa", start: "top 80%", end: "bottom 40%", scrub: .5 }, onUpdate: () => {
-      $("#needle").style.transform = `rotate(${-135 + 245 * g.v}deg)`;
-      $("#gArc").setAttribute("stroke-dashoffset", (100 - 88 * g.v).toFixed(1));
-      $("#gNum").textContent = Math.round(7 * g.v);
+    gsap.to(g, { v: 1, ease: "none", scrollTrigger: { trigger: "#kenapa", start: "top 80%", end: "center 50%", scrub: .5 }, onUpdate: () => {
       $$(".count").forEach(c => c.textContent = Math.round(+c.dataset.to * Math.min(1, g.v * 1.4)));
     } });
     gsap.fromTo("#whyImg", { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: { trigger: "#kenapa", start: "top bottom", end: "bottom top", scrub: true } });
     gsap.from(".why-item", { y: 40, opacity: 0, stagger: .08, duration: .7, ease: "power3.out", scrollTrigger: { trigger: ".why-list", start: "top 82%" } });
-    gsap.from(".gauge", { scale: 0, rotate: -90, duration: .9, ease: "back.out(1.6)", scrollTrigger: { trigger: ".why-art", start: "top 70%" } });
 
     // workshop tour: horizontal scroll on vertical scroll, photos drift inside their frames
     const track = $("#tourTrack"), dist = () => Math.max(0, track.scrollWidth - innerWidth);
@@ -180,8 +155,8 @@ function initFX() {
     $$(".reveal").forEach(el => gsap.from(el.children, { y: 36, opacity: 0, duration: .8, stagger: .07, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%" } }));
     gsap.from(".faq details", { x: -30, opacity: 0, stagger: .06, duration: .6, ease: "power3.out", scrollTrigger: { trigger: ".faq", start: "top 85%" } });
 
-    // final call: kinetic title + a shower of sparks
-    gsap.from("#finalH .wi", { yPercent: 120, skewY: 10, stagger: lang === "zh" ? .04 : .08, duration: 1, ease: "expo.out", scrollTrigger: { trigger: "#final", start: "top 65%", onEnter: () => sp2 && sp2.burst(120) } });
+    // final call: kinetic title
+    gsap.from("#finalH .wi", { yPercent: 120, skewY: 10, stagger: lang === "zh" ? .04 : .08, duration: 1, ease: "expo.out", scrollTrigger: { trigger: "#final", start: "top 65%" } });
   });
   ScrollTrigger.refresh();
 }
@@ -195,7 +170,5 @@ $("#bookForm").addEventListener("submit", e => {
 });
 $("#yr").textContent = new Date().getFullYear();
 render();
-sp1 = sparks($("#sparks"), () => [.6, .62], .9);
-sp2 = sparks($("#sparks2"), () => [.5, 1.02], .35);
 initFX();
 addEventListener("load", () => FX && ScrollTrigger.refresh());

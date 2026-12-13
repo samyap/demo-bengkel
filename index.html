@@ -7,7 +7,7 @@
 <title>Sample Service Centre – Car Workshop Cheras | Demo by Midzone Lifestyle</title>
 <meta name="description" content="Contoh website bengkel kereta: servis, tukar minyak hitam, brek, aircond, tayar. Tempah slot melalui WhatsApp.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1d3f7a">
+<meta name="theme-color" content="#132a52">
 <meta property="og:title" content="Contoh Website Bengkel Kereta – Midzone Lifestyle">
 <meta property="og:description" content="Website seperti ini untuk bengkel anda. Siap dalam 5 hari.">
 <meta property="og:image" content="https://midzone.lifestyle/assets/icon-512.png">
@@ -16,14 +16,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Workshop demo. Concrete-grey page, navy ink, a blue price board with yellow price tags.
-   Motion (GSAP + ScrollTrigger in /vendor): sparks, kinetic headline, pinned hero that zooms into the photo and
-   closes a roller shutter (mask), pop-in price tags, a rev-counter needle scrubbed by scroll, a horizontal workshop tour,
+/* Workshop demo. Warm paper page, deep navy ink, a navy price board with photo cards and gold price tags.
+   Motion (GSAP + ScrollTrigger in /vendor): kinetic headline, pinned hero that zooms into the photo and
+   closes a roller shutter (mask), rising service cards, a count-up scrubbed by scroll, a horizontal workshop tour,
    a pinned "3 steps" road with a car driving along, a liquid wave that sloshes (shape morph), parallax and reveals.
    With "reduce motion" or without GSAP it is a normal page. */
 :root{
-  --concrete:#eceee9; --white:#fff; --ink:#18202c; --ink-2:#4c5664; --line:#d6d9d2;
-  --blue:#1d3f7a; --blue-2:#25519b; --blue-3:#12295a; --yellow:#f6c02c; --spark:#ff9b2f; --wa:#1fa855; --wa-dk:#178a45; --red:#c2412d;
+  --concrete:#f3f2ee; --white:#fff; --ink:#141b26; --ink-2:#555e6b; --line:#e1dfd8;
+  --blue:#132a52; --blue-2:#2b5597; --blue-3:#0b1b38; --yellow:#e0b54c; --gold-soft:#f1dca6; --wa:#1fa855; --wa-dk:#178a45; --red:#c2412d;
   --font:"Archivo","Noto Sans SC",system-ui,sans-serif; --r:10px; --hh:72px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -40,13 +40,13 @@ p{max-width:62ch}
 .kt .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
 .kt .wi{display:inline-block;will-change:transform}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px/1 var(--font);text-decoration:none;border:0;cursor:pointer;padding:15px 22px;border-radius:var(--r);transition:background .15s,transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px/1 var(--font);letter-spacing:.005em;text-decoration:none;border:0;cursor:pointer;padding:16px 24px;border-radius:var(--r);transition:background .2s,transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn svg{width:20px;height:20px;flex:none}
-.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:var(--wa-dk)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 24px -12px rgba(23,138,69,.7)}.btn-wa:hover{background:var(--wa-dk)}
 .btn-line{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
 
-header{position:fixed;left:0;right:0;top:var(--mzbar,0px);z-index:60;height:var(--hh);background:var(--white);border-bottom:1px solid var(--line)}
+header{position:fixed;left:0;right:0;top:var(--mzbar,0px);z-index:60;height:var(--hh);background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:26px;height:100%}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
 .logo .mark{width:42px;height:42px;border-radius:9px;background:var(--blue);display:grid;place-items:center;flex:none}
@@ -65,8 +65,8 @@ header{position:fixed;left:0;right:0;top:var(--mzbar,0px);z-index:60;height:var(
 .hero{position:relative;padding:44px 0 64px;overflow:hidden}
 .fx .hero{height:calc(100svh - var(--hh) - var(--mzbar,0px));min-height:600px;padding:0;display:flex;align-items:center}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:52px;align-items:center;width:min(1160px,100% - 40px)}
-.badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-weight:600;font-size:14px;margin-bottom:22px}
-.badge i{width:22px;height:22px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-style:normal;font-size:12px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-weight:600;font-size:14px;margin-bottom:22px}
+.badge i{width:22px;height:22px;border-radius:50%;background:var(--blue);color:var(--yellow);display:grid;place-items:center;font-style:normal;font-size:12px}
 .hero h1{font-size:clamp(40px,5.2vw,70px);margin-bottom:20px}
 .hero p.lead{font-size:19px;color:var(--ink-2);margin-bottom:28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -74,16 +74,15 @@ header{position:fixed;left:0;right:0;top:var(--mzbar,0px);z-index:60;height:var(
 .trust div{display:flex;align-items:center;gap:8px}
 .trust svg{width:20px;height:20px;stroke:var(--wa);flex:none}
 .hero-photo{position:relative}
-.hero-photo .ph{border-radius:14px;overflow:hidden;aspect-ratio:5/4;position:relative;background:var(--ink)}
+.hero-photo .ph{border-radius:16px;overflow:hidden;aspect-ratio:5/4;position:relative;background:var(--ink);box-shadow:0 40px 80px -40px rgba(19,42,82,.55)}
 .hero-photo .ph img{width:100%;height:100%;object-fit:cover}
-#sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
-.hours-card{position:absolute;left:-28px;bottom:-34px;width:290px;background:var(--white);border-radius:12px;padding:18px 20px;box-shadow:0 18px 40px -18px rgba(24,32,44,.45);z-index:5}
+.hours-card{position:absolute;left:-28px;bottom:-34px;width:290px;background:var(--white);border-radius:14px;padding:18px 20px;box-shadow:0 24px 50px -22px rgba(19,42,82,.45),0 0 0 1px rgba(19,42,82,.05);z-index:5}
 .hours-card h3{font-size:17px;letter-spacing:-.01em;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .open-now{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:999px}
 .open-now i{width:7px;height:7px;border-radius:50%;background:currentColor}
 .open-now.yes{background:#e1f5e8;color:var(--wa-dk)}.open-now.no{background:#fbe6e2;color:var(--red)}
 .hours{list-style:none;font-size:14px}
-.hours li{display:flex;justify-content:space-between;padding:4px 0;border-top:1px dashed var(--line)}
+.hours li{display:flex;justify-content:space-between;padding:4px 0;border-top:1px solid #efede7}
 .hours li.today{font-weight:700;color:var(--blue-2)}
 /* the roller shutter that comes down at the end of the hero */
 .shutter{position:absolute;inset:0;z-index:20;display:none;place-items:center;text-align:center;color:#fff;
@@ -93,39 +92,44 @@ header{position:fixed;left:0;right:0;top:var(--mzbar,0px);z-index:60;height:var(
 .shutter::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:var(--blue-3);box-shadow:0 -2px 0 var(--yellow) inset}
 .fx .shutter{display:grid}
 
-section{padding:84px 0}
+section{padding:96px 0}
 .sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:36px}
 .sec-h h2{font-size:clamp(32px,3.8vw,48px)}
 .sec-h p{color:var(--ink-2)}
 
-/* 2. price board */
-.svc-sec{background:var(--blue);color:#fff;padding:70px 0 80px}
-.board-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;align-items:end;padding-bottom:18px;border-bottom:2px solid rgba(255,255,255,.25);margin-bottom:6px}
-.board-h h2{font-size:clamp(30px,3.6vw,46px);color:#fff}
-.board-h p{color:rgba(255,255,255,.8);font-size:15.5px}
-.svc-list{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
-.svc{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.16)}
-.svc .ph{position:relative;width:76px;height:58px;border-radius:7px;overflow:hidden;background:var(--blue-3)}
-.svc .ph img{width:100%;height:100%;object-fit:cover}
-.svc h3{font-size:18.5px;letter-spacing:-.01em;margin-bottom:2px}
-.svc p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.45}
-.svc .price{background:var(--yellow);color:var(--ink);font-weight:800;font-size:16px;padding:7px 10px;border-radius:6px;white-space:nowrap;text-align:right;line-height:1.1}
-.svc .price small{display:block;font-weight:600;font-size:11.5px}
-.svc-sec .note{font-size:13.5px;color:rgba(255,255,255,.7);margin-top:16px}
+/* 2. price board: photo cards */
+.svc-sec{background:radial-gradient(120% 80% at 85% 0%,#1c3a6c 0%,var(--blue) 45%,var(--blue-3) 100%);color:#fff;padding:96px 0 100px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin-bottom:14px}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+html:lang(zh) .eyebrow{letter-spacing:.1em}
+.board-h{display:grid;grid-template-columns:1fr minmax(0,440px);gap:16px 60px;align-items:end;margin-bottom:44px}
+.board-h h2{font-size:clamp(36px,4.4vw,58px);color:#fff}
+.board-h p{color:rgba(255,255,255,.72);font-size:16px;line-height:1.65}
+.svc-list{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.svc{display:flex;flex-direction:column;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,background .35s}
+.svc:hover{transform:translateY(-6px);border-color:rgba(224,181,76,.55);background:rgba(255,255,255,.07)}
+.svc .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--blue-3)}
+.svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.svc:hover .ph img{transform:scale(1.06)}
+.svc .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,27,56,0) 55%,rgba(11,27,56,.55) 100%)}
+.svc .price{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--yellow);color:var(--ink);font-weight:800;font-size:19px;letter-spacing:-.01em;padding:8px 12px 7px;border-radius:10px;white-space:nowrap;line-height:1;box-shadow:0 10px 20px -10px rgba(0,0,0,.6)}
+.svc .price small{display:block;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;opacity:.75}
+.svc .body{padding:18px 20px 22px}
+.svc .num{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--yellow);margin-bottom:8px}
+.svc h3{font-size:20px;letter-spacing:-.015em;margin-bottom:6px}
+.svc p{font-size:14.5px;color:rgba(255,255,255,.7);line-height:1.5}
+.svc-sec .note{font-size:13.5px;color:rgba(255,255,255,.55);margin-top:28px}
 
-/* 3. why: rev counter */
-.why .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
-.why-list{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;margin-top:8px}
-.why-item b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--blue);line-height:1}
-.why-item span{display:block;font-weight:700;margin:8px 0 4px}
+/* 3. why */
+.why .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:72px;align-items:center}
+.why-list{display:grid;grid-template-columns:1fr 1fr;gap:34px 36px;margin-top:8px}
+.why-item{padding-top:20px;border-top:1px solid var(--line)}
+.why-item b{display:block;font-size:38px;font-weight:800;letter-spacing:-.03em;color:var(--blue);line-height:1}
+.why-item > span{display:block;font-weight:700;margin:10px 0 4px}
 .why-item p{font-size:15px;color:var(--ink-2)}
 .why-art{position:relative}
-.why-img{position:relative;border-radius:14px;overflow:hidden}
+.why-img{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 40px 80px -44px rgba(19,42,82,.55)}
 .why-img img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.gauge{position:absolute;left:-40px;bottom:-30px;width:190px;height:190px;border-radius:50%;background:var(--ink);box-shadow:0 20px 40px -18px rgba(0,0,0,.6);z-index:5}
-.gauge svg{width:100%;height:100%}
-.gauge .lbl{position:absolute;left:0;right:0;bottom:34px;text-align:center;color:#fff;font-weight:800;font-size:22px;line-height:1}
-.gauge .lbl small{display:block;font-size:10.5px;font-weight:600;color:#aab4c4;margin-top:3px}
 
 /* 4. workshop tour: horizontal scroll */
 .tour{background:var(--ink);color:#fff;overflow:hidden;padding:0}
@@ -148,9 +152,9 @@ section{padding:84px 0}
 .road svg{width:100%;height:100%;overflow:visible}
 .road .car{position:absolute;left:0;top:50%;width:64px;height:34px;transform:translate(-50%,-50%)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.step{background:var(--white);border-radius:12px;padding:26px 24px;transition:box-shadow .3s,transform .3s}
-.step.on{box-shadow:0 0 0 3px var(--yellow);transform:translateY(-4px)}
-.step .n{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:var(--yellow);font-weight:800;margin-bottom:16px}
+.step{background:var(--white);border-radius:14px;padding:28px 26px;border:1px solid var(--line);transition:box-shadow .3s,transform .3s,border-color .3s}
+.step.on{border-color:var(--yellow);box-shadow:0 20px 40px -24px rgba(19,42,82,.45);transform:translateY(-4px)}
+.step .n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:var(--yellow);font-weight:800;margin-bottom:16px}
 .step h3{font-size:21px;margin-bottom:6px;letter-spacing:-.015em}
 .step p{font-size:15.5px;color:var(--ink-2)}
 
@@ -174,8 +178,8 @@ section{padding:84px 0}
 #bookForm .btn{width:100%;padding:17px}
 
 .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.rev{background:var(--white);border-radius:12px;padding:24px}
-.stars{color:#e8a400;letter-spacing:2px;margin-bottom:10px}
+.rev{background:var(--white);border-radius:14px;padding:28px;border:1px solid var(--line)}
+.stars{color:var(--yellow);letter-spacing:2px;margin-bottom:10px}
 .rev p{font-size:16px;margin-bottom:12px}
 .rev .who{font-size:13.5px;color:var(--ink-2)}
 .sample-tag{display:inline-block;vertical-align:middle;margin-left:10px;font-size:13px;font-weight:700;letter-spacing:0;background:var(--yellow);color:var(--ink);padding:4px 9px;border-radius:6px}
@@ -189,16 +193,15 @@ section{padding:84px 0}
 .map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
 
 .faq{max-width:780px;display:grid;gap:10px}
-.faq details{background:var(--white);border-radius:10px;padding:0 20px}
+.faq details{background:var(--white);border-radius:12px;padding:0 22px;border:1px solid var(--line)}
 .faq summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:14px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--blue-2)}
 .faq details[open] summary::after{content:"–"}
 .faq details p{padding:0 0 18px;color:var(--ink-2)}
 
-/* 7. final call: kinetic + sparks */
-.final{position:relative;background:var(--blue);color:#fff;text-align:center;padding:120px 0;overflow:hidden}
-#sparks2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* 7. final call: kinetic headline */
+.final{position:relative;background:radial-gradient(90% 120% at 50% 0%,#1c3a6c 0%,var(--blue) 50%,var(--blue-3) 100%);color:#fff;text-align:center;padding:130px 0;overflow:hidden}
 .final h2{position:relative;font-size:clamp(48px,8vw,120px);color:#fff;margin-bottom:16px}
 .final p{position:relative;margin:0 auto 30px;color:#d6e0f5;font-size:19px}
 .final .btn{position:relative}
@@ -216,12 +219,16 @@ footer a{color:#fff}
   .fx .hero{height:auto;min-height:0;padding:28px 0 60px}
   .hero-photo{margin-bottom:40px}
   .hours-card{left:12px;bottom:-30px}
-  .svc-list{grid-template-columns:1fr}
+  .board-h{grid-template-columns:1fr}
+  .svc-list{grid-template-columns:repeat(2,1fr);gap:18px}
   .why-img img{aspect-ratio:16/10}
-  .gauge{left:auto;right:12px;bottom:-40px;width:150px;height:150px}.gauge .lbl{bottom:26px;font-size:18px}
   .rev-grid,.steps{grid-template-columns:1fr}
   .fx .steps-sec{height:auto;padding:70px 0}
   .road{display:none}
+}
+@media (max-width:560px){
+  .svc-list{grid-template-columns:1fr}
+  .svc .ph{aspect-ratio:16/9}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -233,10 +240,8 @@ footer a{color:#fff}
   .hours-card{position:relative;left:auto;bottom:auto;width:auto;margin:-40px 12px 0}
   .hero-photo{margin-bottom:0}
   section{padding:60px 0}
-  .svc{grid-template-columns:56px 1fr auto;gap:12px}
-  .svc .ph{width:56px;height:46px}
-  .svc h3{font-size:16.5px}.svc p{font-size:13px}
-  .svc .price{font-size:14px;padding:6px 8px}.svc .price small{font-size:10.5px}
+  .svc-sec{padding:64px 0 70px}
+  .board-h{margin-bottom:30px}
   .why-list{grid-template-columns:1fr 1fr;gap:22px 18px}
   #bookForm{grid-template-columns:1fr;padding:20px}
   .wave{height:50px}
@@ -287,7 +292,6 @@ footer a{color:#fff}
     </div>
     <div class="hero-photo" id="heroPhoto">
       <div class="ph" id="heroPh"><img id="heroImg" src="img/hero.jpg?v=20261208b" alt="Car on a lift in the workshop" width="1920" height="1072"></div>
-      <canvas id="sparks" aria-hidden="true"></canvas>
       <div class="hours-card" id="hoursCard">
         <h3><span data-ms="Waktu operasi" data-en="Opening hours" data-zh="营业时间"></span><span class="open-now" id="openNow"><i></i><span></span></span></h3>
         <ul class="hours" id="hours"></ul>
@@ -300,7 +304,8 @@ footer a{color:#fff}
 <section class="svc-sec" id="servis">
   <div class="wrap">
     <div class="board-h">
-      <h2 data-ms="Servis dan harga" data-en="Services and prices" data-zh="服务与价格"></h2>
+      <div><div class="eyebrow" data-ms="Senarai harga" data-en="Price list" data-zh="价目表"></div>
+      <h2 data-ms="Servis dan harga" data-en="Services and prices" data-zh="服务与价格"></h2></div>
       <p data-ms="Harga bermula. Harga sebenar ikut model kereta, kami sebut harga sebelum mula kerja." data-en="Starting prices. The final price depends on your car, and we always quote before we start." data-zh="以下为起价，实际价格视车型而定，施工前一定先报价。"></p>
     </div>
     <div class="svc-list" id="svcGrid"></div>
@@ -321,16 +326,6 @@ footer a{color:#fff}
     </div>
     <div class="why-art">
       <div class="why-img"><img id="whyImg" src="img/mechanic-customer.jpg?v=20261208b" alt="Mechanic explaining a repair to a customer" loading="lazy" width="1000" height="1339"></div>
-      <div class="gauge" aria-hidden="true">
-        <svg viewBox="0 0 200 200">
-          <path d="M40 150A75 75 0 1 1 160 150" fill="none" stroke="#2f3a4c" stroke-width="10" stroke-linecap="round"/>
-          <path id="gArc" d="M40 150A75 75 0 1 1 160 150" fill="none" stroke="#f6c02c" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
-          <path d="M135 52A75 75 0 0 1 160 150" fill="none" stroke="#c2412d" stroke-width="10" stroke-linecap="round" opacity=".85"/>
-          <g id="needle" style="transform-origin:100px 100px;transform:rotate(-135deg)"><path d="M97 100L100 36L103 100Z" fill="#fff"/></g>
-          <circle cx="100" cy="100" r="9" fill="#f6c02c"/>
-        </svg>
-        <div class="lbl"><span id="gNum">0</span><small>×1000 rpm</small></div>
-      </div>
     </div>
   </div>
 </section>
@@ -429,7 +424,6 @@ footer a{color:#fff}
 </section>
 
 <section class="final" id="final">
-  <canvas id="sparks2" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2 class="kt" id="finalH" data-ms="Kereta anda, kami jaga." data-en="Your car, in good hands." data-zh="您的车，交给我们。"></h2>
     <p data-ms="Tempah slot hari ini. Kami balas cepat." data-en="Book your slot today. We reply fast." data-zh="今天就预约，我们很快回复。"></p>
@@ -454,7 +448,7 @@ footer a{color:#fff}
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="bengkel.js?v=1"></script>
+<script src="bengkel.js?v=2"></script>
 <script>
 /* Midzone demo personaliser settings: open with ?d=<demo code> to show one prospect's details (see personalize.js) */
 window.MZ_DEMO = {
