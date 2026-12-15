@@ -3,7 +3,7 @@
    pulls down a roller shutter (mask transition), rising service cards, count-up scrubbed by scroll, parallax,
    a horizontal workshop tour, a pinned road where a car drives through the 3 steps, a liquid edge that sloshes
    (shape morph) and text reveals. "Reduce motion" or no GSAP: a normal page. */
-const WA_NUMBER = "60146551155";
+const WA_NUMBER = "601137500551";
 const WA_PREFIX = "[DEMO BENGKEL] ";
 const SVC_IMG = ["oil", "brakes", "aircond", "tyres", "battery", "diagnosis", "gearbox", "suspension"];
 const SERVICES = [
